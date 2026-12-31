@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <title>Satchel</title>
+  <rect width="256" height="256" rx="60" fill="#0d0d0d"/>
+  <rect x="4" y="4" width="248" height="248" rx="56" fill="none" stroke="#2f2f2f" stroke-width="8"/>
+  <path fill="#fff" fill-rule="evenodd" transform="translate(47.36 48.8) scale(.63 .63)" d="M68 88V76A60 60 0 0 1 188 76V88H208A28 28 0 0 1 236 116V184A44 44 0 0 1 192 228H64A44 44 0 0 1 20 184V116A28 28 0 0 1 48 88ZM94 76V132H66L128 194L190 132H162V76A34 34 0 0 0 94 76Z"/>
+</svg>

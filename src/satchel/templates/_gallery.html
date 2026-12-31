@@ -1,0 +1,24 @@
+            <section class="page-gallery" id="p-gallery" hidden>
+                <div class="ws-toolbar">
+                    <span class="ws-title" id="p-count"></span>
+                    <div class="ws-filter">
+                        <input class="sb-input" id="p-search" type="search" placeholder="Search captions, sounds, dates" aria-label="Search the posts" autocomplete="off" spellcheck="false">
+                        <div class="filter-pills" role="group" aria-label="Kind" id="p-types">
+                            <button class="filter-pill active" type="button" data-type="all">All</button>
+                            <button class="filter-pill" type="button" data-type="video">Videos</button>
+                            <button class="filter-pill" type="button" data-type="photo">Photos</button>
+                            <button class="filter-pill" type="button" data-type="gone" id="p-gone" hidden>Deleted online</button>
+                        </div>
+                        <select class="sb-select" id="p-account" aria-label="Account" hidden></select>
+                        <button class="btn-outline" id="p-select" type="button" aria-pressed="false">Select</button>
+                    </div>
+                </div>
+                <div class="video-grid" id="p-grid"></div>
+                <div id="p-more" hidden></div>
+                <p id="p-end"></p>
+            </section>
+            <div class="dock" id="p-dock" hidden>
+                <div class="dock-text"><strong id="p-selected"></strong></div>
+                <button class="btn-outline" id="p-download" type="button">↓ Save files</button>
+                <button class="btn-solid" id="p-collect" type="button" aria-haspopup="menu">Collections…</button>
+            </div>

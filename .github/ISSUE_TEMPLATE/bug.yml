@@ -1,0 +1,46 @@
+name: Something doesn't work
+description: A lookup, a download or a page that goes wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never post cookies, cookies.txt files or data exports.** They give access to your account.
+
+        If lookups stopped working, try **Accounts → Update** first, then close and reopen Satchel.
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options: [Android, Linux]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Of Satchel, and of Android or your Linux distribution
+      placeholder: Satchel 1.14, Android 15
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options: [TikTok, Instagram, Both, Neither]
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and the exact message Satchel showed. A link to a public post or profile helps.
+    validations:
+      required: true
+  - type: checkboxes
+    id: safe
+    attributes:
+      label: Before you send it
+      options:
+        - label: There are no cookies, passwords or private accounts in this report or its screenshots.
+          required: true

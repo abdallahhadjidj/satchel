@@ -1,0 +1,1 @@
+"""Satchel web application package."""

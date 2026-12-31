@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.egg-info/
+*.py[cod]
+*.pyo
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Virtual environments
+.venv/
+.env/
+venv/
+env/
+
+# Local settings and secrets
+.env
+.env.*
+*.log
+cookies*.txt
+
+# Application data: cookies, downloads, cache, generated config, and archives
+/data/
+
+# Databases
+*.db
+*.db-journal
+
+# IDE and OS files
+.vscode/
+.DS_Store
+Thumbs.db

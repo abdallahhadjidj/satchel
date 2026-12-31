@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "satchel"
+version = "1.14"
+description = "Save media from TikTok and Instagram. The part shared by every version of the app."
+readme = "README.md"
+license = "GPL-2.0-only"
+license-files = ["LICENSE", "src/satchel/static/fonts/OFL-*.txt"]
+requires-python = ">=3.12"
+dependencies = [
+    "Flask>=3.1,<4",
+    "requests>=2.31,<3",
+    "gallery-dl>=1.27,<2",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"satchel" = ["templates/*.html", "static/css/*.css", "static/js/*.js", "static/img/*", "static/fonts/*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+# Platform responses are unpredictable: broad excepts at those edges are deliberate.
+extend-ignore = ["BLE001", "SIM102", "SIM103", "SIM115", "SIM117"]

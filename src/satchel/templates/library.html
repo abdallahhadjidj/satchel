@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-app="{{ app_name }}" data-device="{{ config.DEVICE }}" data-csrf="{{ csrf_token() }}" data-sites="{{ sites }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#000000">
+    <title>Library — {{ app_name }}</title>
+    <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/library.css') }}">
+    {% if config.DEVICE == "computer" %}<link rel="stylesheet" href="{{ asset('css/desktop.css') }}">{% endif %}
+    {% for script in ['app', 'api', 'nav', 'links', 'kit', 'player', 'slides', 'popup', 'gallery', 'library'] %}
+    <script src="{{ asset('js/' ~ script ~ '.js') }}" defer></script>
+    {% endfor %}
+</head>
+<body>
+    <div class="app-shell">
+        <aside class="sidebar" id="sidebar">
+            <div class="sb-header">
+                <a class="brand" href="/"><span class="brand-glyph" aria-hidden="true"></span><span class="brand-name">{{ app_name }}</span></a>
+                {% with library_page = true %}{% include "_app_links.html" %}{% endwith %}
+                {% include "_platforms.html" %}
+            </div>
+            {% include "_library_nav.html" %}
+            {% if config.DEVICE == "computer" %}<div class="sb-footer"><span>{{ app_name }} · Media Saver</span></div>{% endif %}
+        </aside>
+        <main class="workspace page" id="library" data-collection="{{ collection }}">
+            <header class="page-head">
+                <div>
+                    <h1>{% if collection %}<input id="l-name" type="text" maxlength="80" aria-label="Name of the collection" autocomplete="off" spellcheck="false">{% else %}Library{% endif %}</h1>
+                    <p id="l-summary" role="status">Links to posts. Nothing is downloaded until you save it.</p>
+                </div>
+                <div class="page-actions">
+                    {% if collection %}<button class="btn-outline" id="l-remove" type="button">Delete collection</button>{% endif %}
+                    <button class="btn-solid" id="l-import-btn" type="button" aria-expanded="false" aria-controls="l-import">Add links</button>
+                </div>
+            </header>
+            {% if config.DEVICE != "computer" %}<nav class="l-nav" aria-label="Collections"><div id="library-list"></div><button type="button" id="collection-new">+ New</button></nav>{% endif %}
+            <section class="l-progress" id="l-progress" hidden>
+                <div class="p-row"><span id="l-state"></span><strong id="l-count" role="status"></strong><button class="pv-link-btn" id="l-stop" type="button">Stop</button><small id="l-note"></small></div>
+            </section>
+            <section class="l-progress" id="l-failed" hidden>
+                <details>
+                    <summary id="l-failed-count"></summary>
+                    <ul id="l-problems"></ul>
+                </details>
+                <div class="page-actions"><button class="btn-outline" id="l-retry" type="button">Try again</button><button class="btn-ghost" id="l-forget" type="button">Clear this list</button></div>
+            </section>
+            <form class="page-manage" id="l-import" hidden>
+                <section>
+                    <span class="sb-label">Links to posts</span>
+                    <textarea class="sb-input" id="l-text" rows="5" placeholder="Paste any text with {{ platform_names() }} post links in it" aria-label="Links to posts" spellcheck="false"></textarea>
+                </section>
+                <section>
+                    <span class="sb-label">Your saved and liked posts</span>
+                    <p>Ask for your data in the app's settings, as JSON: on TikTok under Account → Download your data, on Instagram under Accounts Center → Your information and permissions. Choose the ZIP here when it's ready. It is read on this {{ config.DEVICE }} only.</p>
+                    <div class="page-actions"><button class="btn-outline" id="l-file" type="button">Choose the export…</button></div>
+                    <div id="l-lists"></div>
+                </section>
+                <section>
+                    <span class="sb-label">Collection</span>
+                    <input class="sb-input" id="l-collection" type="text" maxlength="80" list="l-collections" placeholder="None, an existing one or a new name" aria-label="Put them in this collection" autocomplete="off">
+                    <datalist id="l-collections"></datalist>
+                </section>
+                <div class="page-actions"><button class="btn-solid" id="l-start" type="submit">Add</button></div>
+            </form>
+            {% include "_gallery.html" %}
+            <p id="l-empty" hidden></p>
+        </main>
+    </div>
+    <div class="dl-toast" id="dl-toast" hidden role="status" aria-live="polite"></div>
+</body>
+</html>

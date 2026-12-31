@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Satchel
+Comment=Save TikTok and Instagram media
+Exec="@DIR@/desktop/.venv/bin/python" -s "@DIR@/desktop/satchel_desktop.py"
+Icon=io.github.abdallahhadjidj.Satchel
+Terminal=false
+Categories=AudioVideo;
+Keywords=TikTok;Instagram;download;
+StartupWMClass=io.github.abdallahhadjidj.Satchel

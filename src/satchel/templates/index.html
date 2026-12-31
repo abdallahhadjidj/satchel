@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en" data-platform="{{ platform }}" data-app="{{ app_name }}" data-device="{{ config.DEVICE }}" data-csrf="{{ csrf_token() }}" data-sites="{{ sites }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>{{ app_name }} — {{ p.name }} Downloader</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/favicon.svg') }}">
+    <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/library.css') }}">
+    {% if config.DEVICE == "computer" %}<link rel="stylesheet" href="{{ asset('css/desktop.css') }}">{% endif %}
+    {% for script in ['app', 'api', 'nav', 'links', 'kit', 'sheet', 'script', 'history', 'result', 'player', 'slides', 'popup', 'stories', 'avatar'] + (['desktop'] if config.DEVICE == 'computer' else []) %}
+    <script src="{{ asset('js/' ~ script ~ '.js') }}" defer></script>
+    {% endfor %}
+</head>
+<body>
+    <div class="app-shell">
+        <!-- ======================== LEFT SIDEBAR ======================== -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sb-header">
+                <a class="brand" href="/{{ platform }}">
+                    <span class="brand-glyph" aria-hidden="true"></span>
+                    <span class="brand-name">{{ app_name }}</span>
+                </a>
+                {% include "_app_links.html" %}
+                {% include "_platforms.html" %}
+            </div>
+
+            <!-- Omni lookup / direct link form -->
+            <div class="sb-block search-wrap">
+                <label class="sb-label" for="url">Source <kbd class="key-hint" title="Press / to search">/</kbd></label>
+                <form class="search-row" action="{{ url_for('profiles.profile_route', platform=platform) }}" method="post">
+                    <div class="input-wrap">
+                        <input id="url" name="url" type="text" placeholder="{{ p.placeholder }}"
+                            autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="search">
+                        <button type="button" class="paste" id="paste" aria-label="Paste and fetch" title="Paste and fetch">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="8" y="2" width="8" height="4" rx="1"/>
+                                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <button type="submit" class="btn-solid view">Fetch</button>
+                </form>
+                <div id="history-panel" class="history-panel close">
+                    <div class="history-head"></div>
+                    <div class="history-list"></div>
+                </div>
+                <div id="output-status" role="status" aria-live="polite"></div>
+            </div>
+
+            <!-- Filters and the ZIP panel (shown after loading a profile) -->
+            <div class="sb-controls" id="sb-controls" hidden>
+                <div class="sb-block sheet" id="filter-block">
+                    <span class="sb-label">Filter &amp; Sort</span>
+                    <div class="filter-pills" role="group" aria-label="Filter by media type" id="type-filter-group">
+                        <button class="filter-pill active" type="button" data-filter="all">All</button>
+                        <button class="filter-pill" type="button" data-filter="video">Videos</button>
+                        <button class="filter-pill" type="button" data-filter="photo">Photos</button>
+                    </div>
+                    <select class="sb-select" id="sort-select" aria-label="Sort items">
+                        <option value="default">Default order</option>
+                        <option value="newest">Newest first</option>
+                        <option value="popular">{{ 'Most liked' if p.count == 'likes' else 'Most viewed' }}</option>
+                    </select>
+                    <input class="sb-input" id="post-search" type="search" placeholder="Search captions or #tags..." aria-label="Search loaded posts">
+                    <div class="grid-size phone-only">
+                        <span class="sb-label">Posts in a row</span>
+                        <div class="filter-pills" role="group" aria-label="Posts in a row" id="grid-size-group">
+                            <button class="filter-pill" type="button" data-cols="1">1</button>
+                            <button class="filter-pill" type="button" data-cols="2">2</button>
+                            <button class="filter-pill" type="button" data-cols="3">3</button>
+                        </div>
+                    </div>
+                    <button class="btn-solid full phone-only" id="filter-done" type="button" data-sheet-close>Show posts</button>
+                </div>
+                <section class="archive-workbench sheet" id="archive-workbench" aria-labelledby="archive-title">
+                    <div class="archive-workbench-head">
+                        <div>
+                            <span class="sb-label">ARCHIVE</span>
+                            <h2 id="archive-title">Create a ZIP</h2>
+                            <p>Choose content. The file layout applies to either option.</p>
+                        </div>
+                        <button class="pv-close computer-only" type="button" data-sheet-close aria-label="Close">✕</button>
+                        <label class="archive-layout-control" for="archive-structure">
+                            <span class="archive-field-label">File layout</span>
+                            <select class="sb-select" id="archive-structure">
+                                <option value="organized">Organized by section and post</option>
+                                <option value="flat">All media in one folder</option>
+                            </select>
+                        </label>
+                    </div>
+                    <div class="archive-workbench-options">
+                        <section class="archive-option-card" aria-labelledby="archive-profile-heading">
+                            <div class="archive-option-copy">
+                                <h3 id="archive-profile-heading">Profile content</h3>
+                                <p>Choose sections and a post limit.</p>
+                            </div>
+                            <div class="archive-profile-options">
+                                <div class="dl-options">
+                                    <label class="dl-check"><input type="checkbox" id="archive-posts" checked><span>Posts</span></label>
+                                    {% if 'stories' in p.sections %}<label class="dl-check"><input type="checkbox" id="archive-stories" checked><span>Stories</span></label>{% endif %}
+                                    {% if 'highlights' in p.sections %}
+                                    <label class="dl-check"><input type="checkbox" id="archive-highlights" checked><span>Highlights</span></label>
+                                    {% endif %}
+                                </div>
+                                <label class="archive-field-label" for="archive-limit">Post limit</label>
+                                <select class="sb-select" id="archive-limit">
+                                    <option value="50">Latest 50 posts</option>
+                                    <option value="100">Latest 100 posts</option>
+                                    <option value="200" selected>Up to 200 posts</option>
+                                </select>
+                            </div>
+                            <button class="btn-solid full" id="archive-profile-start" type="button">Create profile ZIP</button>
+                        </section>
+                        <section class="archive-option-card archive-selection-card" aria-labelledby="archive-selection-heading">
+                            <div class="archive-option-copy">
+                                <h3 id="archive-selection-heading">Selected items</h3>
+                                <p id="archive-selection-detail">Select items in the grid to build a focused ZIP.</p>
+                            </div>
+                            <div class="archive-selection-summary">
+                                <strong id="archive-selection-count">0 selected</strong>
+                                <span id="archive-selection-breakdown">Your selected posts, stories, and highlights will be listed here.</span>
+                            </div>
+                            <div class="archive-option-actions">
+                                <button class="btn-ghost" id="selection-clear-btn" type="button" disabled>Clear selection</button>
+                                <button class="btn-solid full" id="archive-selection-start" type="button" disabled>Create selected ZIP</button>
+                            </div>
+                        </section>
+                    </div>
+                    <div class="archive-job-progress" id="archive-job-progress" hidden>
+                        <div class="dl-progress-meta"><span id="archive-job-phase">Preparing…</span><span id="archive-job-percent">0%</span></div>
+                        <div class="dl-progress"><div class="dl-progress-bar" id="archive-job-bar"></div></div>
+                        <p class="archive-job-message" id="archive-job-message" role="status" aria-live="polite"></p>
+                        <button class="btn-outline full" id="archive-job-cancel" type="button" hidden>Cancel download</button>
+                    </div>
+                </section>
+            </div>
+
+            {% include "_library_nav.html" %}
+
+            <!-- Session Download Queue -->
+            <div class="sb-block queue-panel" id="queue-block" hidden>
+                <div class="queue-head">
+                    <span class="sb-label">Downloads</span>
+                    <button class="pv-link-btn" id="queue-clear-btn" type="button">Clear</button>
+                </div>
+                <div class="queue-list" id="queue-list"></div>
+            </div>
+
+            <div class="sb-footer">
+                <span>{{ app_name }} · Media Saver</span>
+                <button class="pv-link-btn computer-only" id="keys-btn" type="button">Shortcuts <kbd class="key-hint">?</kbd></button>
+            </div>
+        </aside>
+
+        <!-- ======================== MAIN WORKSPACE ======================== -->
+        <main class="workspace">
+            <!-- Empty state / Direct link drop zone -->
+            <section id="home-content" class="empty-stage"{% if user %} hidden{% endif %}>
+                <div class="empty-inner">
+                    <!-- Phones show this instead of the introduction once there is something in it -->
+                    <div class="home-recent" id="home-recent" hidden>
+                        <div class="history-head"></div>
+                        <div class="history-list"></div>
+                    </div>
+                    <div class="home-layout">
+                        <div class="home-copy">
+                            <div class="empty-kicker">{{ p.name }} · MEDIA SAVER</div>
+                            <h1 class="empty-title">Save one post or a whole profile.</h1>
+                            <p class="empty-sub">Paste a profile, post, or reel link. Preview what’s available, then save a file or build a ZIP.</p>
+
+                            <div class="home-workflows">
+                                <article class="workflow-card">
+                                    <span class="workflow-index">01 · SINGLE POST</span>
+                                    <h2>Save a post</h2>
+                                    <p>Preview its media, save one carousel slide, or download the whole post.</p>
+                                    <button class="workflow-link" type="button" data-focus-search>
+                                        Use a post link <span aria-hidden="true">↗</span>
+                                    </button>
+                                </article>
+                                <article class="workflow-card">
+                                    <span class="workflow-index">02 · PROFILE</span>
+                                    <h2>Browse a profile</h2>
+                                    <p>Choose from available posts and sections, then bundle your picks into a ZIP.</p>
+                                    <button class="workflow-link" type="button" data-focus-search>
+                                        Use a profile link <span aria-hidden="true">↗</span>
+                                    </button>
+                                </article>
+                            </div>
+
+                            <div class="supported-inputs">
+                                <span class="supported-label">START WITH</span>
+                                <span class="input-chip">@username</span>
+                                <span class="input-chip">Profile link</span>
+                                <span class="input-chip">Post or reel link</span>
+                            </div>
+                        </div>
+
+                        <div class="home-preview" aria-hidden="true">
+                            <div class="preview-window">
+                                <div class="preview-topline">
+                                    <span class="preview-mark"></span>
+                                    <span>PROFILE PREVIEW</span>
+                                    <span class="preview-count">03 / 12</span>
+                                </div>
+                                <div class="preview-profile">
+                                    <div class="preview-avatar"></div>
+                                    <div class="preview-identity">
+                                        <span class="preview-name"></span>
+                                        <span class="preview-handle"></span>
+                                    </div>
+                                    <span class="preview-followers">12.8k</span>
+                                </div>
+                                <div class="preview-media-grid">
+                                    <div class="preview-media preview-media-one"><span>01</span></div>
+                                    <div class="preview-media preview-media-two"><span>02</span></div>
+                                    <div class="preview-media preview-media-three"><span>03</span></div>
+                                </div>
+                                <div class="preview-foot">
+                                    <span>Choose what to save</span>
+                                    <span class="preview-save">↓ ZIP</span>
+                                </div>
+                            </div>
+                            <span class="preview-caption">BROWSE · SELECT · SAVE</span>
+                        </div>
+                    </div>
+
+                    <!-- Direct link instant card -->
+                    <div id="direct-panel" class="direct-panel" hidden>
+                        <div class="direct-top">
+                            <div class="direct-meta">
+                                <span class="direct-badge" id="direct-badge">VIDEO</span>
+                                <span class="direct-id" id="direct-id"></span>
+                            </div>
+                            <span class="direct-ready">Ready</span>
+                        </div>
+                        <div class="direct-url" id="direct-url"></div>
+                        <div class="direct-actions">
+                            <button type="button" class="btn-solid direct-dl-btn" id="direct-dl-btn">↓ Save whole post</button>
+                            <button type="button" class="btn-outline" id="direct-preview-btn">Preview</button>
+                            <button type="button" class="btn-ghost" id="direct-profile-btn" hidden>Open profile</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active profile media grid -->
+            <section id="viewer" class="viewer">
+                <div id="viewer-body">
+                    <!-- The profile: picture with its stories, info and highlights -->
+                    <header class="profile" id="sb-profile" hidden>
+                        <button class="profile-avatar-link" id="v-avatar-link" type="button" title="View profile picture" aria-label="View profile picture" aria-haspopup="dialog">
+                            <img class="profile-avatar" id="v-avatar" alt="">
+                        </button>
+                        <div class="profile-main">
+                            <div class="profile-name-row">
+                                <span class="profile-name" id="v-name"></span>
+                                <span class="profile-verified" id="v-verified" title="Verified" aria-label="Verified" hidden>✓</span>
+                                <button class="profile-handle" id="v-handle" type="button" title="Copy username"></button>
+                                <span class="profile-private-badge" id="v-private-badge" hidden>Private</span>
+                                <button class="icon-btn" id="viewer-back" type="button" title="Close profile" aria-label="Close profile">✕</button>
+                            </div>
+                            <div class="filter-pills tag-order" id="tag-order" role="group" aria-label="Which posts first">
+                                <button class="filter-pill" type="button" data-order="popular">Popular</button>
+                                <button class="filter-pill" type="button" data-order="latest">Latest</button>
+                            </div>
+                            <div class="profile-stats" id="v-stats">
+                            <div class="sb-stat" id="stat-videos"><span class="stat-num" id="v-videos"></span><span class="stat-lbl">{{ p.word }}</span></div>
+                            <div class="sb-stat" id="stat-followers"><span class="stat-num" id="v-followers"></span><span class="stat-lbl">Followers</span></div>
+                            <div class="sb-stat" id="stat-following"><span class="stat-num" id="v-following"></span><span class="stat-lbl">Following</span></div>
+                            <div class="sb-stat" id="stat-likes" hidden><span class="stat-num" id="v-likes"></span><span class="stat-lbl">Likes</span></div>
+                            </div>
+                        </div>
+                        <div class="profile-more">
+                            <div class="profile-bio" id="v-bio"></div>
+                            <div class="profile-links" id="v-links"></div>
+                        </div>
+                        {% if 'highlights' in p.sections %}
+                        <div class="highlights" id="highlights" hidden>
+                            <button class="hl-side hl-prev computer-only" type="button" aria-label="Earlier highlights" hidden>←</button>
+                            <div class="highlight-grid" id="hgrid" aria-label="Highlights"></div>
+                            <button class="hl-side hl-next computer-only" type="button" aria-label="More highlights" hidden>→</button>
+                        </div>
+                        {% endif %}
+                    </header>
+
+                    <!-- Posts Panel -->
+                    <div id="tab-panel-videos">
+                        <div class="ws-toolbar">
+                            <span class="ws-title" id="posts-summary">{{ p.word }}</span>
+                            <div class="ws-filter computer-only" id="ws-filter"></div>
+                            <div class="ws-actions">
+                                <div class="size-step computer-only" role="group" aria-label="Picture size">
+                                    <button class="tool-btn" id="size-down" type="button" title="Smaller pictures (Ctrl −)" aria-label="Smaller pictures">−</button>
+                                    <button class="tool-btn" id="size-up" type="button" title="Larger pictures (Ctrl +)" aria-label="Larger pictures">+</button>
+                                </div>
+                                <button class="tool-btn phone-only browse-only" id="to-top-btn" type="button" aria-label="Back to top" hidden>↑</button>
+                                <button class="tool-btn phone-only browse-only" id="filter-open-btn" type="button" data-sheet="filter-block">Filter</button>
+                                <button class="tool-btn phone-only browse-only zip-open" id="zip-open-btn" type="button" data-sheet="archive-workbench">ZIP</button>
+                                <button class="tool-btn select-only" id="select-all-btn" type="button">Select visible</button>
+                                <button class="tool-btn select-only" id="invert-select-btn" type="button">Invert</button>
+                                <button class="tool-btn" id="select-mode-btn" type="button">Select</button>
+                            </div>
+                        </div>
+                        <div class="video-grid" id="vgrid"></div>
+                        <div class="grid-end" id="grid-end"></div>
+                        <div class="load-more-row" id="load-more-row" hidden>
+                            <button class="btn-outline" id="load-more-btn" type="button">Load more</button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+    </div>
+
+    <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+
+    <!-- Follows the grid while items are selected or a ZIP is being built -->
+    <div class="dock" id="dock" role="region" aria-label="Selection" hidden>
+        <div class="dock-text">
+            <strong id="dock-title"></strong>
+            <span id="dock-detail"></span>
+        </div>
+        <button class="btn-ghost" id="dock-clear" type="button">Clear</button>
+        <button class="btn-outline" id="dock-library" type="button" aria-haspopup="menu">{{ "Library" if config.DEVICE == "phone" else "To library…" }}</button>
+        <button class="btn-outline" id="dock-zip" type="button">ZIP</button>
+        <button class="btn-solid" id="dock-save" type="button">↓ Save</button>
+        <button class="btn-outline" id="dock-cancel" type="button" hidden>Cancel</button>
+    </div>
+
+    <div class="dl-toast" id="dl-toast" hidden role="status" aria-live="polite"></div>
+</body>
+</html>
