@@ -41,6 +41,7 @@ FinishedHeadingLabel=Satchel is installed
 FinishedLabelNoIcons=You can also find it in the Start menu.
 FinishedLabel=You can also find it in the Start menu.
 ClickFinish=
+ConfirmUninstall=Remove Satchel from this computer?
 
 ; An update starts from an empty folder, so nothing of the previous version stays. The library isn't in there.
 [InstallDelete]
@@ -99,7 +100,7 @@ function InitializeUninstall: Boolean;
 begin
   Result := True;
   while Result and CheckForMutexes('Local\SatchelIsOpen') do
-    Result := SuppressibleMsgBox('Satchel is open. Close it, then choose Retry.', mbError, MB_RETRYCANCEL, IDCANCEL) = IDRETRY;
+    Result := SuppressibleMsgBox('Satchel is open. Close it, then try again.', mbError, MB_RETRYCANCEL, IDCANCEL) = IDRETRY;
 end;
 
 procedure CurUninstallStepChanged(Step: TUninstallStep);
