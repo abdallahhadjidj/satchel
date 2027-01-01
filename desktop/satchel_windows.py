@@ -343,6 +343,8 @@ class Window(PageRequests):
         width, height = min(self.px(size[0]), room.Width), min(self.px(size[1]), room.Height)
         if not on_screen:
             corner = Point(room.X + (room.Width - width) // 2, room.Y + (room.Height - height) // 2)
+        # The screen or its scaling may have changed since.
+        corner = Point(max(min(corner.X, room.Right - width), room.X), max(min(corner.Y, room.Bottom - height), room.Y))
         self.form.StartPosition = FormStartPosition.Manual
         self.form.Bounds = Rectangle(corner.X, corner.Y, width, height)
         return bool(saved.get("maximized"))
