@@ -22,8 +22,8 @@ android {
         applicationId = "io.github.abdallahhadjidj.satchel"
         minSdk = 24
         targetSdk = 36
-        versionCode = 23
-        versionName = "1.16"
+        versionCode = 24
+        versionName = "1.17"
         ndk { abiFilters += abi }
     }
 

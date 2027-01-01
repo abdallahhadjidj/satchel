@@ -1,13 +1,13 @@
 # <img src="docs/logo/icon.png" width="40" alt=""> Satchel
 
-View and save media from TikTok and Instagram, on Android and Linux. Everything runs on your own device: no server, no ads, no tracking.
+View and save media from TikTok and Instagram, on Android, Windows and Linux. Everything runs on your own device: no server, no ads, no tracking.
 
 <p>
   <img src="docs/images/linux-profile.png" width="74%" alt="A TikTok profile in the Linux app: picture, numbers and bio above a grid of videos">
   <img src="docs/images/android-profile.png" width="21%" alt="The same profile in the Android app">
 </p>
 
-**[Download](https://abdallahhadjidj.github.io/satchel/)** · [Android](#android) · [Linux](#linux) · [Use it responsibly](#use-it-responsibly) · [Changelog](CHANGELOG.md)
+**[Download](https://abdallahhadjidj.github.io/satchel/)** · [Android](#android) · [Windows](#windows) · [Linux](#linux) · [Use it responsibly](#use-it-responsibly) · [Changelog](CHANGELOG.md)
 
 ## What it does
 
@@ -41,6 +41,14 @@ TikTok works without an account. For Instagram, open **Accounts** and sign in on
 
 **Accounts → Update** says when there is a newer Satchel. It also fetches a newer gallery-dl, which usually helps when lookups stop working because a platform changed something.
 
+## Windows
+
+Needs Windows 10 or 11, 64-bit; so far it has been tested on 11. [Download the installer](https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel-setup.exe) and open it; it installs for you only and needs no administrator. Satchel isn't signed yet, so Windows warns about it first: choose **More info**, then **Run anyway**. [The page says more about that](https://abdallahhadjidj.github.io/satchel/#unsigned).
+
+TikTok works without an account. For Instagram, open **Accounts → Import cookies.txt** and choose the file exported from your browser. It is kept in `%LOCALAPPDATA%\Satchel`, and saved media goes to `Downloads\Satchel`.
+
+**Accounts → Update** says when there is a newer Satchel and installs it. Removing Satchel in the Windows settings asks whether to delete your library and sign-ins, too.
+
 ## Linux
 
 | | |
@@ -59,23 +67,23 @@ Open **Accounts → Import cookies.txt** and choose the files exported from your
 
 ### Library
 
-**Library**, in the sidebar on Linux and behind the bookmark at the top on Android, is for posts you want to find again. It keeps the link, what the post says and a small picture, and downloads nothing else.
+**Library**, in the sidebar on a computer and behind the bookmark at the top on Android, is for posts you want to find again. It keeps the link, what the post says and a small picture, and downloads nothing else.
 
-- **Save a post:** on Android, open it and tap the bookmark, or hold posts to select several and tap **Library**. On Linux, right-click it on a profile and choose **Save to library…**, use the same button in an open post, or select several posts and use **To library…**.
+- **Save a post:** on Android, open it and tap the bookmark, or hold posts to select several and tap **Library**. On a computer, right-click it on a profile and choose **Save to library…**, use the same button in an open post, or select several posts and use **To library…**.
 - **Add links:** paste text with post links, or choose the data export you can ask TikTok and Instagram for (JSON is best). Satchel finds the saved, liked and favourite posts in it, and reads them one at a time. A long list takes hours, and goes on in the background.
 - **Collections** sort the posts. A post can be in several.
 - **Search** covers captions, sounds, places, names and dates, and works without internet. Opening a post needs internet, and **Save** there downloads its files.
 - Posts that were deleted online are marked, in the library. Satchel marks one only if the platform says that it doesn't exist.
 
-Links, captions and collections are in `~/.local/share/satchel/data/library.db`, the pictures in `library/` next to it. The Android app keeps its own library on the phone; the two are not synced. It reads new links while the app is open.
+Links, captions and collections are in `~/.local/share/satchel/data/library.db`, the pictures in `library/` next to it (`%LOCALAPPDATA%\Satchel\data` on Windows). The Android app keeps its own library on the phone; they are not synced. It reads new links while the app is open.
 
 ## How it is built
 
 ```text
 src/satchel/     shared by every app: lookups, downloads, ZIPs and the pages
 android/       the Android app
-desktop/       the Linux app
-packaging/     the Linux packages and the download page's build
+desktop/       the Linux and Windows apps
+packaging/     the Linux packages, the Windows installer and the download page's build
 site/          the download page
 tools/         a browser preview for working on the pages
 tests/
@@ -119,6 +127,17 @@ make desktop-install    # add it to the app menu; it keeps running from this fol
 make packages           # build the .rpm, the .deb and the Flatpak into dist/ (needs podman)
 ```
 
+### Build the Windows app
+
+On 64-bit Windows, in PowerShell. Every push also builds the installer on GitHub: it is in the run's artifacts.
+
+```powershell
+powershell -ExecutionPolicy Bypass -File packaging\windows\build.ps1     # dist\satchel-setup.exe; needs Inno Setup 6
+dist\windows\python\python.exe dist\windows\desktop\satchel_windows.py   # run it without installing
+```
+
+`-AppOnly` stops before the installer. What the last run did is in `%LOCALAPPDATA%\Satchel\satchel.log`.
+
 ### Build the Android app
 
 Needs JDK 21, the Android SDK (platform 36) and Python 3.14. By default they are expected in `~/Android/jdk` and `~/Android/Sdk`.
@@ -133,4 +152,4 @@ It needs a signing key of your own, named `satchel`, which is read from `~/Andro
 
 ## License
 
-[GPL, version 2](LICENSE). Satchel stands on [gallery-dl](https://github.com/mikf/gallery-dl), which reads the platforms and has the same license. The Android app contains Python through [Chaquopy](https://chaquo.com/chaquopy/). The fonts, [Inter](src/satchel/static/fonts/OFL-Inter.txt) and [JetBrains Mono](src/satchel/static/fonts/OFL-JetBrainsMono.txt), have the SIL Open Font License.
+[GPL, version 2](LICENSE). Satchel stands on [gallery-dl](https://github.com/mikf/gallery-dl), which reads the platforms and has the same license. The Android app contains Python through [Chaquopy](https://chaquo.com/chaquopy/), and the Windows app [Python](https://www.python.org/), [Python.NET](https://pythonnet.github.io/) and Microsoft's WebView2 library. The fonts, [Inter](src/satchel/static/fonts/OFL-Inter.txt) and [JetBrains Mono](src/satchel/static/fonts/OFL-JetBrainsMono.txt), have the SIL Open Font License.

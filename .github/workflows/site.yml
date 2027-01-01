@@ -45,11 +45,12 @@ jobs:
         run: |
           tag=$(gh release view --json tagName --jq .tagName)
           files=$(gh release view "$tag" --json assets --jq '.assets[].name')
-          for file in satchel.apk satchel.rpm satchel.deb; do
+          for file in satchel.apk satchel.rpm satchel.deb satchel-setup.exe; do
             echo "$files" | grep -qx "$file" || { echo "::error::$tag has no $file. Attach it, then run this again."; exit 1; }
           done
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
           gh release view "$tag" --json assets --jq '.assets[] | select(.name == "satchel.apk") | "apk=\(.size)"' >> "$GITHUB_OUTPUT"
+          gh release view "$tag" --json assets --jq '.assets[] | select(.name == "satchel-setup.exe") | "setup=\(.size)"' >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v7
         with:
           ref: ${{ steps.release.outputs.tag }}
@@ -69,6 +70,7 @@ jobs:
         env:
           TAG: ${{ steps.release.outputs.tag }}
           APK_SIZE: ${{ steps.release.outputs.apk }}
+          SETUP_SIZE: ${{ steps.release.outputs.setup }}
         run: |
           mkdir -p page/dist
           cp -r released/dist/repo released/dist/satchel.flatpakref page/dist/

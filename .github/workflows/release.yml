@@ -1,4 +1,4 @@
-# A version tag, such as v1.15, makes a draft release with the Linux packages. The Android app is signed on the
+# A version tag, such as v1.15, makes a draft release with the Linux packages and the Windows installer. The Android app is signed on the
 # maintainer's own computer: attach it as satchel.apk (`make apk`), then publish. site.yml does the rest.
 name: Release
 
@@ -29,6 +29,11 @@ jobs:
           test -n "$KEY" || { echo "::error::The secret PACKAGE_SIGNING_KEY is missing"; exit 1; }
           printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.asc"
           make packages SIGNING_KEY="$RUNNER_TEMP/key.asc"
+      - name: Take the Windows installer that was just tested
+        uses: actions/download-artifact@v8
+        with:
+          name: windows
+          path: dist
       - name: Make the draft
         env:
           GH_TOKEN: ${{ github.token }}
@@ -36,4 +41,4 @@ jobs:
           version=${GITHUB_REF_NAME#v}
           awk -v v="## $version" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
           gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Satchel $version" --notes-file "$RUNNER_TEMP/notes.md" \
-            dist/satchel.rpm dist/satchel.deb
+            dist/satchel.rpm dist/satchel.deb dist/satchel-setup.exe

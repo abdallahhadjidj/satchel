@@ -82,9 +82,9 @@ code { flex: 1; font: 400 0.8125rem/1.6 var(--mono); font-variant-ligatures: non
 .views { justify-self: center; }
 
 .ready [data-for] { display: none; }
-.ready.android [data-for=android], .ready.linux [data-for=linux] { display: revert; }
-.ready.android .panel[data-for=android], .ready.linux .panel[data-for=linux] { display: grid; }
-.ready.android .frames [data-for=android], .ready.linux .frames [data-for=linux] { display: block; }
+.ready.android [data-for=android], .ready.windows [data-for=windows], .ready.linux [data-for=linux] { display: revert; }
+.ready.android .panel[data-for=android], .ready.windows .panel[data-for=windows], .ready.linux .panel[data-for=linux] { display: grid; }
+.ready.android .frames [data-for=android], .ready.windows .frames [data-for=windows], .ready.linux .frames [data-for=linux] { display: block; }
 .ready .nojs { display: none; }
 .nojs { font-size: 1.25rem; margin: 0.5rem 0 0; }
 
@@ -131,3 +131,6 @@ footer a { text-decoration: none; margin-right: 1.1rem; display: inline-block; p
     .lede { font-size: 1rem; line-height: 1.45; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+/* A sentence right after the steps. */
+ol + p { margin-top: 18px; }

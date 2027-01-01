@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Satchel: save TikTok and Instagram media</title>
-<meta name="description" content="A free, open-source app for Android and Linux to view and save TikTok and Instagram media. It runs on your own device: no server, no ads, no tracking.">
+<meta name="description" content="A free, open-source app for Android, Windows and Linux to view and save TikTok and Instagram media. It runs on your own device: no server, no ads, no tracking.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="Satchel">
-<meta property="og:description" content="View and save TikTok and Instagram media on Android and Linux.">
+<meta property="og:description" content="View and save TikTok and Instagram media on Android, Windows and Linux.">
 <meta property="og:image" content="https://abdallahhadjidj.github.io/satchel/images/linux-profile.png">
 <link rel="icon" href="images/favicon.svg">
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -30,6 +30,7 @@
       <p id="elsewhere" hidden></p>
       <div class="switch" id="systems" role="group" aria-label="Your system" hidden>
         <button type="button" data-system="android">Android</button>
+        <button type="button" data-system="windows">Windows</button>
         <button type="button" data-system="linux">Linux</button>
       </div>
 
@@ -43,6 +44,13 @@
           <div class="scan"><img src="images/qr.svg" width="116" height="116" alt="QR code with the address of this page"><p>Scan to open this page on your phone</p></div>
         </div>
         <p class="next" id="apk-next" hidden>Downloading. Open the file when it's done, and press <b>Install</b>. <a href="#android-help">Android won't let you?</a></p>
+      </div>
+
+      <div class="panel" data-for="windows">
+        <h2 class="nojs">Windows</h2>
+        <div><a class="button big" id="setup" href="https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel-setup.exe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>Download for Windows</a></div>
+        <p class="meta">Installer, @SETUP_SIZE@. Windows 10 or 11, <span>64-bit</span>.</p>
+        <p class="next" id="setup-next" hidden>Downloading. Open the file when it's done. <a href="#windows-help">Windows won't let you?</a></p>
       </div>
 
       <div class="panel" data-for="linux">
@@ -65,6 +73,7 @@
   <div class="stage" id="stage">
     <div class="frames">
       <img data-for="linux" class="wide" src="images/linux-profile-1280.webp" srcset="images/linux-profile-1280.webp 1280w, images/linux-profile-2560.webp 2560w" sizes="(min-width: 900px) 58vw, 92vw" width="1280" height="860" alt="A TikTok profile in Satchel on Linux">
+      <img data-for="windows" class="wide" src="images/windows-profile-1280.webp" srcset="images/windows-profile-1280.webp 1280w, images/windows-profile-2560.webp 2560w" sizes="(min-width: 900px) 58vw, 92vw" width="1280" height="860" alt="A TikTok profile in Satchel on Windows">
       <img data-for="android" class="tall" src="images/android-profile-540.webp" srcset="images/android-profile-540.webp 540w, images/android-profile-1080.webp 1080w" sizes="(min-width: 900px) 24rem, 70vw" width="540" height="1200" alt="A TikTok profile in Satchel on Android">
     </div>
     <div class="switch views" id="views" role="group" aria-label="Look at" hidden>
@@ -107,6 +116,22 @@
           <li>Confirm with your fingerprint, face or PIN. Then open the APK again.</li>
         </ol>
         <p><a href="https://developer.android.com/developer-verification/guides/faq">What Google says about it</a></p>
+      </details>
+    </div>
+    <div data-for="windows" id="windows-help">
+      <h2>Installing on Windows</h2>
+      <ol>
+        <li>Open the downloaded file. Windows warns about it, because Satchel isn't signed yet: choose <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Press <b>Install</b>. It needs no administrator, and Satchel is then in your Start menu.</li>
+        <li>TikTok works right away. For Instagram, open <b>Accounts</b> and import a cookies.txt file from your browser.</li>
+        <li>For a newer version, look under <b>Accounts</b> now and then and press <b>Update</b>.</li>
+      </ol>
+      <p>So far it has been tested on Windows 11. If something is wrong on Windows 10, <a href="https://github.com/abdallahhadjidj/satchel/issues">please report it</a>.</p>
+      <details id="unsigned">
+        <summary>Why does Windows warn me, and is it safe?</summary>
+        <p>Windows shows "Windows protected your PC" for programs that few people have installed or whose maker it can't check. A signature costs money every year, and Satchel is free.</p>
+        <p>You don't have to take that on trust: the <a href="https://github.com/abdallahhadjidj/satchel">source code is public</a>, and GitHub builds the installer from it. The <a href="https://github.com/abdallahhadjidj/satchel/releases/latest">release page</a> lists the file's SHA-256, which you can compare with yours.</p>
+        <p>If Smart App Control is on, Windows 11 blocks unsigned programs without a button to go on, and offers no exception for a single one. Satchel can't be used there yet.</p>
       </details>
     </div>
     <div data-for="linux" id="linux-help">

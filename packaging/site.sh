@@ -18,6 +18,7 @@ size() {          # of a file, or of that many bytes: 27 MB, 1.8 MB
     case $bytes in ''|*[!0-9]*) echo "a few MB" ;; *) awk -v b="$bytes" 'BEGIN { m = b / 1e6; printf(m < 10 ? "%.1f MB" : "%.0f MB", m) }' ;; esac
 }
 sed -i "s/@VERSION@/$version/; s/@APK_SIZE@/$(size "${APK_SIZE:-$here/dist/satchel.apk}")/
+    s/@SETUP_SIZE@/$(size "${SETUP_SIZE:-$here/dist/satchel-setup.exe}")/
     s/@RPM_SIZE@/$(size "$(ls "$here"/dist/repo/rpm/*.rpm 2>/dev/null | head -1)")/
     s/@DEB_SIZE@/$(size "$(ls "$here"/dist/repo/deb/*.deb 2>/dev/null | head -1)")/" "$out/index.html"
 [ ! -d "$here/dist/repo" ] || cp -r "$here/dist/repo" "$out/repo"

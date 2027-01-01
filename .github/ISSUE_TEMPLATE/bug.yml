@@ -12,15 +12,15 @@ body:
     id: app
     attributes:
       label: App
-      options: [Android, Linux]
+      options: [Android, Windows, Linux]
     validations:
       required: true
   - type: input
     id: version
     attributes:
       label: Version
-      description: Of Satchel, and of Android or your Linux distribution
-      placeholder: Satchel 1.16, Android 15
+      description: Of Satchel, and of Android, Windows or your Linux distribution
+      placeholder: Satchel 1.17, Android 15
     validations:
       required: true
   - type: dropdown

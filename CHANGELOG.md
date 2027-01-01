@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.17
+
+- **Satchel for Windows** 10 and 11, with the same window and the same features as on Linux. One file to download, no administrator needed. It isn't signed yet, so Windows warns before it runs; the download page says what to do.
+- Windows: **Accounts → Update** downloads the newest version, checks it, installs it and opens Satchel again.
+- Linux: what a save leaves behind when Satchel is closed in the middle of it is tidied up at the next start.
+
 ## 1.16
 
 - Android: fixed Satchel closing at every start. It could happen when the phone lost power right after the first start; the app now repairs itself and keeps the library and sign-ins.

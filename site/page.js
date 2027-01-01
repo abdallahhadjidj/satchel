@@ -8,15 +8,16 @@
     const android = /Android/.test(agent) || navigator.userAgentData?.platform === "Android"
         || (/Linux/.test(agent) && touch && matchMedia("(pointer: coarse) and (hover: none)").matches);
     const linux = !android && /Linux|X11/.test(agent) && !/CrOS/.test(agent);
-    const other = android || linux ? null
+    const windows = /Windows NT/.test(agent);
+    const other = android || linux || windows ? null
         : /iPhone|iPod/.test(agent) ? "iPhone" : /iPad/.test(agent) || (mac && touch) ? "iPad"
-            : /CrOS/.test(agent) ? "ChromeOS" : /Windows/.test(agent) ? "Windows" : mac ? "Mac" : "this device";
+            : /CrOS/.test(agent) ? "ChromeOS" : mac ? "Mac" : "this device";
 
     // Some browsers name the distro. Then its package is the main one.
     const distro = linux && (/Fedora/i.test(agent) ? "fedora" : /Ubuntu|Debian|Mint/i.test(agent) ? "debian" : null);
     if (distro) document.querySelector(`[data-distro=${distro}]`).classList.add("yours");
     if (other) {
-        get("elsewhere").textContent = `Satchel isn't available for ${other}. You can use it on an Android phone or a Linux computer.`;
+        get("elsewhere").textContent = `Satchel isn't available for ${other}. You can use it on an Android phone, or on a Windows or Linux computer.`;
         get("elsewhere").hidden = false;
     }
 
@@ -25,7 +26,7 @@
         for (const button of get(group).children) button.setAttribute("aria-pressed", button.dataset[name] === value);
     };
     const names = { profile: "A TikTok profile", post: "An open video", library: "The library" };
-    const sizes = { linux: [1280, 2560], android: [540, 1080] };
+    const sizes = { linux: [1280, 2560], windows: [1280, 2560], android: [540, 1080] };
 
     async function show() {
         const image = document.querySelector(`.frames [data-for=${system}]`);
@@ -40,13 +41,13 @@
         if (view !== wanted) return;            // another one was chosen meanwhile
         image.srcset = next.srcset;
         image.src = file(small);
-        image.alt = `${names[view]} in Satchel on ${system === "linux" ? "Linux" : "Android"}`;
+        image.alt = `${names[view]} in Satchel on ${{ android: "Android", windows: "Windows", linux: "Linux" }[system]}`;
         image.classList.remove("changing");
     }
 
     function choose(name) {
         system = name;
-        root.classList.remove("android", "linux");
+        root.classList.remove("android", "windows", "linux");
         root.classList.add("ready", name);
         mark("systems", "system", name);
         show();
@@ -63,13 +64,14 @@
 
     root.classList.toggle("on-android", android);
     get("systems").hidden = get("views").hidden = false;
-    choose(linux ? "linux" : "android");
+    choose(linux ? "linux" : windows ? "windows" : "android");
     if (location.hash) follow();
     addEventListener("hashchange", follow);
 
     get("systems").addEventListener("click", ({ target }) => target.dataset.system && choose(target.dataset.system));
     get("views").addEventListener("click", ({ target }) => { if (target.dataset.view) { view = target.dataset.view; show(); } });
     get("apk").addEventListener("click", () => { get("apk-next").hidden = false; });
+    get("setup").addEventListener("click", () => { get("setup-next").hidden = false; });
     get("distros").addEventListener("click", ({ target }) => { if (target.closest("a")) get("linux-next").hidden = false; });
 
     const copy = get("copy");

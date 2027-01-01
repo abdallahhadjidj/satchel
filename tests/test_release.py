@@ -17,7 +17,7 @@ def test_every_part_has_the_same_version():
 
 def test_the_page_offers_the_files_of_a_release():
     page = (ROOT / "site/index.html").read_text(encoding="utf-8")
-    offered = set(re.findall(r"/releases/latest/download/([\w.]+)", page))
-    assert offered == {"satchel.apk", "satchel.rpm", "satchel.deb"}
+    offered = set(re.findall(r"/releases/latest/download/([\w.-]+)", page))
+    assert offered == {"satchel.apk", "satchel.rpm", "satchel.deb", "satchel-setup.exe"}
     command = re.search(r'id="flatpak">(.+?)</code>', page)[1].replace("<wbr>", "")
     assert command == "flatpak install --from https://abdallahhadjidj.github.io/satchel/satchel.flatpakref"
