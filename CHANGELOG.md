@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.16
+
+- Android: fixed Satchel closing at every start. It could happen when the phone lost power right after the first start; the app now repairs itself and keeps the library and sign-ins.
+- The download page picks the right download for each device.
+
 ## 1.15
 
 The first public version. Until 1.12 the app was called Yoink.
