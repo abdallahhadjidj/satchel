@@ -88,6 +88,15 @@ code { flex: 1; font: 400 0.8125rem/1.6 var(--mono); font-variant-ligatures: non
 .ready .nojs { display: none; }
 .nojs { font-size: 1.25rem; margin: 0.5rem 0 0; }
 
+/* ---- a page of text */
+.text { display: grid; gap: 1rem; justify-items: start; }
+.text > * { max-width: 44rem; }
+.text h2 { font-size: 1.45rem; margin: 1.75rem 0 0; }
+.text ul { padding-left: 1.3em; display: grid; gap: 0.6rem; }
+.text :is(li, h2 ~ p) { color: #c8c8c8; }
+.text b { color: #fff; }
+.text code { background: #161616; border-radius: 0.3rem; padding: 0.1rem 0.35rem; }
+
 /* ---- below */
 .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem clamp(1.5rem, 4vw, 4rem); }
 dt { font-weight: 600; font-size: 1.0625rem; margin-bottom: 0.2rem; }

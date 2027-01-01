@@ -21,3 +21,13 @@ def test_the_page_offers_the_files_of_a_release():
     assert offered == {"satchel.apk", "satchel.rpm", "satchel.deb", "satchel-setup.exe"}
     command = re.search(r'id="flatpak">(.+?)</code>', page)[1].replace("<wbr>", "")
     assert command == "flatpak install --from https://satchelapp.github.io/satchel/satchel.flatpakref"
+
+
+def test_links_within_the_site_and_the_documents_lead_somewhere():
+    made = {"images", "fonts"}                  # packaging/site.sh fills these
+    for page in (ROOT / "site").glob("*.html"):
+        for link in re.findall(r'(?:href|src)="(?!https?:|#)([^"#?]+)', page.read_text(encoding="utf-8")):
+            assert link.split("/")[0] in made or (page.parent / link).exists(), f"{page.name}: {link}"
+    for text in [*ROOT.glob("*.md"), *(ROOT / "docs").glob("*.md")]:
+        for link in re.findall(r'(?:\]\(|src=")(?!https?:|#)([^)"#\s]+)', text.read_text(encoding="utf-8")):
+            assert (text.parent / link).exists(), f"{text.name}: {link}"

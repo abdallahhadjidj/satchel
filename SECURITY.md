@@ -12,9 +12,9 @@ Deleting the post isn't enough. Log out of that session on the platform, or chan
 
 ## What Satchel protects
 
-- Sessions are plain files on your device: in the app's private storage on Android, and in `~/.local/share/satchel/data` on Linux. They are sent only to the platform they belong to.
+- Sessions are plain files on your device: in the app's private storage on Android, in `~/.local/share/satchel/data` on Linux, and in `%LOCALAPPDATA%\Satchel\data` on Windows. They are sent only to the platform they belong to.
 - Its server listens only on 127.0.0.1 and answers only its own window, which holds a key that is new for each launch.
 - It loads media only from the platforms' own hosts.
-- Updates of gallery-dl come from PyPI and are checked against the checksum given there.
+- Updates of gallery-dl come from PyPI and are checked against the checksum given there. On Windows, a new Satchel comes from this repository's releases and is checked against the checksum that GitHub lists.
 
-Another program that runs as you on Linux can read your files, these included. Satchel can't prevent that.
+Another program that runs as you on a computer can read your files, these included. Satchel can't prevent that.
