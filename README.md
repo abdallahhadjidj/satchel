@@ -35,7 +35,7 @@ Satchel is not affiliated with TikTok or Instagram.
 
 ## Android
 
-Needs Android 7 or newer on a 64-bit phone. [Download the APK](https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.apk) and open it on the phone; Android asks once whether to allow apps from there. If it says that the developer isn't verified, [the page explains what to do](https://abdallahhadjidj.github.io/satchel/#android-help).
+Needs Android 7 or newer on a 64-bit phone. [Download the APK](https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.apk) and open it on the phone; Android asks once whether to allow apps from there. If it says that the developer isn't verified, [the page explains what to do](https://abdallahhadjidj.github.io/satchel/#unverified).
 
 TikTok works without an account. For Instagram, open **Accounts** and sign in on its own page. The session stays on the phone.
 

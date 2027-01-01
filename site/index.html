@@ -10,100 +10,114 @@
 <meta property="og:description" content="View and save TikTok and Instagram media on Android and Linux.">
 <meta property="og:image" content="https://abdallahhadjidj.github.io/satchel/images/linux-profile.png">
 <link rel="icon" href="images/favicon.svg">
+<link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="page.js" defer></script>
 </head>
 <body>
 <header class="band top">
   <a class="logo" href="#top"><img src="images/satchel-logo-white.svg" alt="Satchel" width="130" height="32"></a>
-  <nav><a href="#download">Download</a><a href="https://github.com/abdallahhadjidj/satchel">Source code</a></nav>
+  <nav><a href="#help">Help</a><a href="https://github.com/abdallahhadjidj/satchel">Source code</a></nav>
 </header>
 
 <main id="top">
 <section class="band hero">
   <div class="words">
     <h1>Save TikTok and Instagram media</h1>
-    <p>Look up a profile, open a post, keep what you need. Satchel runs on your own device: no server, no ads, no tracking.</p>
-    <p class="buttons">
-      <a class="button" id="get-android" href="https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.apk">Download for Android</a>
-      <a class="button second" id="get-linux" href="#linux">Download for Linux</a>
-    </p>
-    <p class="small" id="facts">Free and open source. Version @VERSION@.</p>
-  </div>
-  <div class="shots">
-    <img class="wide" src="images/linux-profile.png" width="1280" height="860" alt="A TikTok profile in the Linux app: picture, numbers and bio above a grid of videos">
-    <img class="tall" src="images/android-profile.png" width="540" height="1200" alt="The same profile in the Android app">
-  </div>
-</section>
+    <p class="lede">Look up a profile, open a post, keep what you need. Satchel runs on your own device: no server, no ads, no tracking.</p>
 
-<section class="band" id="download">
-  <h2>Download</h2>
-  <div class="choices">
-    <article id="android">
-      <h3>Android</h3>
-      <p>Android 7 or newer, on a 64-bit phone.</p>
-      <p><a class="button" href="https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.apk">Download APK</a></p>
-      <p class="small">When a new version is out, <b>Accounts → Update</b> in the app says so. <a href="#android-help">Help with installing</a></p>
-      <div class="scan">
-        <img src="images/qr.svg" width="116" height="116" alt="QR code with the address of this page">
-        <p class="small">On a computer? Scan this with your phone to open the page there.</p>
+    <div class="get" id="download">
+      <p id="elsewhere" hidden></p>
+      <div class="switch" id="systems" role="group" aria-label="Your system" hidden>
+        <button type="button" data-system="android">Android</button>
+        <button type="button" data-system="linux">Linux</button>
       </div>
-    </article>
-    <article id="linux">
-      <h3>Linux</h3>
-      <ul class="files">
-        <li><div><b>Fedora</b><span>44 or newer</span></div>
-          <a class="button" href="https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.rpm">Download .rpm</a></li>
-        <li><div><b>Ubuntu, Debian, Mint</b><span>Ubuntu 24.04, Debian 13, Mint 22 or newer</span></div>
-          <a class="button" href="https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.deb">Download .deb</a></li>
-      </ul>
-      <p class="small">Open the file to install it. Updates then come with the rest of your system.</p>
-      <h4>Any other distro, with Flatpak</h4>
-      <div class="command">
-        <code id="flatpak">flatpak install --from https://abdallahhadjidj.github.io/satchel/satchel.flatpakref</code>
-        <button type="button" id="copy" hidden>Copy</button>
+
+      <div class="panel" data-for="android">
+        <h2 class="nojs">Android</h2>
+        <div class="apk">
+          <div>
+            <a class="button big" id="apk" href="https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg>Download for Android</a>
+            <p class="meta">APK, @APK_SIZE@. Android 7 or newer, <span>64-bit</span>.</p>
+          </div>
+          <div class="scan"><img src="images/qr.svg" width="116" height="116" alt="QR code with the address of this page"><p>Scan to open this page on your phone</p></div>
+        </div>
+        <p class="next" id="apk-next" hidden>Downloading. Open the file when it's done, and press <b>Install</b>. <a href="#android-help">Android won't let you?</a></p>
       </div>
-      <p class="small">The first install may also download the GNOME runtime and graphics drivers: 600 MB or more, shared with other apps.</p>
-    </article>
+
+      <div class="panel" data-for="linux">
+        <h2 class="nojs">Linux</h2>
+        <div class="distros" id="distros">
+          <a data-distro="fedora" href="https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.rpm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg><b>Fedora</b><span>44 or newer</span><i>.rpm, @RPM_SIZE@</i></a>
+          <a data-distro="debian" href="https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.deb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14"/></svg><b>Ubuntu, Debian, Mint</b><span>24.04, 13, 22 or newer</span><i>.deb, @DEB_SIZE@</i></a>
+        </div>
+        <p class="next" id="linux-next" hidden>Downloading. Open the file when it's done, and press <b>Install</b>.</p>
+        <p class="or">Any other distro, with Flatpak:</p>
+        <div class="command">
+          <code id="flatpak">flatpak install --from https://abdallahhadjidj.github.io/<wbr>satchel/<wbr>satchel.flatpakref</code>
+          <button type="button" id="copy" hidden>Copy</button>
+        </div>
+      </div>
+      <p class="meta">Version @VERSION@. Free and open source.</p>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="frames">
+      <img data-for="linux" class="wide" src="images/linux-profile-1280.webp" srcset="images/linux-profile-1280.webp 1280w, images/linux-profile-2560.webp 2560w" sizes="(min-width: 900px) 58vw, 92vw" width="1280" height="860" alt="A TikTok profile in Satchel on Linux">
+      <img data-for="android" class="tall" src="images/android-profile-540.webp" srcset="images/android-profile-540.webp 540w, images/android-profile-1080.webp 1080w" sizes="(min-width: 900px) 24rem, 70vw" width="540" height="1200" alt="A TikTok profile in Satchel on Android">
+    </div>
+    <div class="switch views" id="views" role="group" aria-label="Look at" hidden>
+      <button type="button" data-view="profile">Profile</button>
+      <button type="button" data-view="post">Post</button>
+      <button type="button" data-view="library">Library</button>
+    </div>
   </div>
 </section>
 
 <section class="band">
   <h2>What it does</h2>
-  <div class="features">
-    <dl>
-      <div><dt>Whole profiles on one page</dt><dd>Posts, stories and Instagram highlights, with a player for each.</dd></div>
-      <div><dt>Save one file or everything</dt><dd>A photo, a carousel, a sound, a selection, or a ZIP of a profile.</dd></div>
-      <div><dt>Screenshots of videos</dt><dd>The picture on screen in full size, as a PNG.</dd></div>
-      <div><dt>A library of links</dt><dd>Keep posts in collections and search them without internet. It can read the saved and liked posts in your TikTok and Instagram data exports.</dd></div>
-      <div><dt>Hashtags on Instagram</dt><dd>Look up one, or several at once to see posts that have them all.</dd></div>
-    </dl>
-    <div class="shots post">
-      <img class="wide" src="images/linux-post.png" width="1280" height="860" loading="lazy" alt="An open video in the Linux app, with its caption and numbers">
-      <img class="tall" src="images/android-post.png" width="540" height="1200" loading="lazy" alt="The same video in the Android app">
-    </div>
-  </div>
+  <dl class="features">
+    <div><dt>Whole profiles on one page</dt><dd>Posts, stories and Instagram highlights, with a player for each.</dd></div>
+    <div><dt>Save one file or everything</dt><dd>A photo, a carousel, a sound, a selection, or a ZIP of a profile.</dd></div>
+    <div><dt>Screenshots of videos</dt><dd>The picture on screen in full size, as a PNG.</dd></div>
+    <div><dt>A library of links</dt><dd>Sort posts into collections and search them without internet.</dd></div>
+    <div><dt>Your saved and liked posts</dt><dd>Satchel reads them from your TikTok and Instagram data exports.</dd></div>
+    <div><dt>Hashtags on Instagram</dt><dd>Look up one, or several at once to see posts that have them all.</dd></div>
+  </dl>
 </section>
 
-<section class="band help">
-  <div id="android-help">
-    <h2>Installing on Android</h2>
-    <ol>
-      <li>Download the APK and open it.</li>
-      <li>Android asks whether your browser may install apps. Allow it, go back, and press <b>Install</b>.</li>
-      <li>TikTok works right away. For Instagram, open <b>Accounts</b> and sign in on its own page.</li>
-    </ol>
-    <details>
-      <summary>My phone says the developer isn't verified</summary>
-      <p>Google is introducing this check during 2027 for apps from outside its store. Satchel isn't registered with Google, so such a phone needs a setup once:</p>
+<section class="band help" id="help">
+  <div>
+    <div data-for="android" id="android-help">
+      <h2>Installing on Android</h2>
       <ol>
-        <li>Turn on developer mode in the phone's settings.</li>
-        <li>In the developer options, allow apps from unverified developers, and confirm that nobody is talking you into it.</li>
-        <li>Restart the phone and wait one day.</li>
-        <li>Confirm with your fingerprint, face or PIN. Then open the APK again.</li>
+        <li>Download the APK and open it.</li>
+        <li>Android asks whether your browser may install apps. Allow it, go back, and press <b>Install</b>.</li>
+        <li>TikTok works right away. For Instagram, open <b>Accounts</b> and sign in on its own page.</li>
+        <li>For a newer version, look under <b>Accounts</b> now and then and press <b>Update</b>.</li>
       </ol>
-      <p><a href="https://developer.android.com/developer-verification/guides/faq">What Google says about it</a></p>
-    </details>
+      <details id="unverified">
+        <summary>My phone says the developer isn't verified</summary>
+        <p>Google is introducing this check during 2027 for apps from outside its store. Satchel isn't registered with Google, so such a phone needs a setup once:</p>
+        <ol>
+          <li>Turn on developer mode in the phone's settings.</li>
+          <li>In the developer options, allow apps from unverified developers, and confirm that nobody is talking you into it.</li>
+          <li>Restart the phone and wait one day.</li>
+          <li>Confirm with your fingerprint, face or PIN. Then open the APK again.</li>
+        </ol>
+        <p><a href="https://developer.android.com/developer-verification/guides/faq">What Google says about it</a></p>
+      </details>
+    </div>
+    <div data-for="linux" id="linux-help">
+      <h2>Installing on Linux</h2>
+      <ol>
+        <li>Open the downloaded file and press <b>Install</b>. Satchel is then in your app menu.</li>
+        <li>TikTok works right away. For Instagram, open <b>Accounts</b> and import a cookies.txt file from your browser.</li>
+        <li>Updates come with the rest of your system.</li>
+      </ol>
+      <p class="aside">The first Flatpak install may also download the GNOME runtime and graphics drivers: 600 MB or more, shared with other apps.</p>
+    </div>
   </div>
   <div>
     <h2>Use it responsibly</h2>
