@@ -91,10 +91,38 @@ def _shrink_on_android(path):
         out.close()
 
 
+def _shrink_on_windows(path):
+    import clr
+    for part in ("PresentationCore", "WindowsBase"):        # of Windows itself
+        clr.AddReference(f"{part}, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35")
+    from System import Uri
+    from System.IO import File
+    from System.Windows.Media import ScaleTransform
+    from System.Windows.Media.Imaging import (
+        BitmapCacheOption,
+        BitmapCreateOptions,
+        BitmapDecoder,
+        BitmapFrame,
+        JpegBitmapEncoder,
+        TransformedBitmap,
+    )
+    whole = BitmapDecoder.Create(Uri(str(path)), BitmapCreateOptions(0), BitmapCacheOption.OnLoad).Frames[0]
+    if whole.PixelWidth > PICTURE:
+        part = PICTURE / whole.PixelWidth
+        encoder = JpegBitmapEncoder()
+        encoder.QualityLevel = 80
+        encoder.Frames.Add(BitmapFrame.Create(TransformedBitmap(whole, ScaleTransform(part, part))))
+        out = File.Create(str(path))
+        encoder.Save(out)
+        out.Close()
+
+
 def _shrink(path):
     try:
         if hasattr(sys, "getandroidapilevel"):
             return _shrink_on_android(path)
+        if sys.platform == "win32":
+            return _shrink_on_windows(path)
         from gi.repository import GdkPixbuf
         if GdkPixbuf.Pixbuf.get_file_info(str(path))[1] > PICTURE:
             GdkPixbuf.Pixbuf.new_from_file_at_scale(str(path), PICTURE, -1, True).savev(str(path), "jpeg", ["quality"], ["80"])

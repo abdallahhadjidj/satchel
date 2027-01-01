@@ -305,20 +305,29 @@ class Window(PageRequests):
             return
         width, height = self.form.ClientSize.Width, self.form.ClientSize.Height
         above, bar = self.grip(), 0 if self.covering else self.px(BAR_HEIGHT)
-        self.bar.Bounds = Rectangle(0, above, width, max(bar - above, 0))
+        self.bar.Bounds = Rectangle(0, above, width, max(bar - above - self.line(), 0))
         self.web.Bounds = self.note.Bounds = Rectangle(0, bar, width, max(height - bar, 0))
         self.note.Font = Font(self.fonts.Families[0], 9.0 * self.scale * 96 / 72 * 0.75)
-        self.form.Invalidate(Rectangle(0, 0, width, above + 1))
+        self.form.Invalidate(Rectangle(0, 0, width, bar + 1))
         self.show_state()
 
+    def line(self):
+        return max(round(self.scale), 1)
+
     def paint(self, _form, e):
-        """The strip above the title bar's web view, as if the bar went up to the edge."""
+        """The strip above the title bar's web view, as if the bar went up to the edge, and the line below it.
+        The line is not in the web view: with a scaling such as 150 % it would be cut off there."""
+        if self.covering:
+            return
+        line = self.line()
+        parts = [(0x22, 0, self.px(BAR_HEIGHT) - line, self.form.ClientSize.Width, line)]
         if self.grip() and self.place(self.address_shown())[1]:
-            side, line = self.px(SIDEBAR - 1), max(round(self.scale), 1)
-            for colour, x, width in ((0x0A, 0, side), (0x22, side, line)):
-                brush = SolidBrush(Color.FromArgb(colour, colour, colour))
-                e.Graphics.FillRectangle(brush, x, 0, width, self.grip())
-                brush.Dispose()
+            side = self.px(SIDEBAR - 1)
+            parts += [(0x0A, 0, 0, side, self.grip()), (0x22, side, 0, line, self.grip())]
+        for colour, *where in parts:
+            brush = SolidBrush(Color.FromArgb(colour, colour, colour))
+            e.Graphics.FillRectangle(brush, *where)
+            brush.Dispose()
 
     def restore_size(self):
         self.state_file = self.folder / "window.json"

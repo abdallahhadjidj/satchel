@@ -10,7 +10,7 @@
 * { box-sizing: border-box; }
 html, body { height: 100%; margin: 0; overflow: hidden; background: #000; color: #fff; font-family: "Inter", "Segoe UI", sans-serif; user-select: none; cursor: default; }
 /* The window keeps the topmost pixels, to be resized there. --above is their height, so that everything is centred all the same. */
-body { display: flex; border-bottom: 1px solid #222; app-region: drag; }
+body { display: flex; app-region: drag; }
 .side { flex: none; width: 310px; display: flex; align-items: center; gap: 8px; padding: 0 10px var(--above, 0px) 14px; border-right: 1px solid transparent; }
 .sidebar .side { background: #0a0a0a; border-color: #222; }
 .side svg { width: 18px; height: 18px; }
