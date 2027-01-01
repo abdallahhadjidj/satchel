@@ -1,6 +1,6 @@
 # Contributing
 
-Bug reports, fixes and ideas are welcome. For anything bigger than a fix, open an issue first, so nobody writes something that doesn't fit.
+Bug reports, fixes and ideas are welcome. For anything bigger than a fix, open an issue first, so nobody writes something that doesn't fit. Please follow the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Set up
 
