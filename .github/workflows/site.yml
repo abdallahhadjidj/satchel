@@ -1,0 +1,67 @@
+# Publishes the landing page and the repositories that update the Linux packages. Runs when a release is published;
+# start it by hand after changing only the page.
+name: Site
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: The newest release is complete
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          tag=$(gh release view --json tagName --jq .tagName)
+          files=$(gh release view "$tag" --json assets --jq '.assets[].name')
+          for file in satchel.apk satchel.rpm satchel.deb; do
+            echo "$files" | grep -qx "$file" || { echo "::error::$tag has no $file. Attach it, then run this again."; exit 1; }
+          done
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ steps.release.outputs.tag }}
+          path: released
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: page
+      - name: Build the repositories from the released version
+        env:
+          KEY: ${{ secrets.PACKAGE_SIGNING_KEY }}
+        run: |
+          test -n "$KEY" || { echo "::error::The secret PACKAGE_SIGNING_KEY is missing"; exit 1; }
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.asc"
+          make -C released packages SIGNING_KEY="$RUNNER_TEMP/key.asc"
+      - name: Put the page together
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          mkdir -p page/dist
+          cp -r released/dist/repo released/dist/satchel.flatpakref page/dist/
+          VERSION=${TAG#v} page/packaging/site.sh
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: page/dist/site
+          include-hidden-files: true
+      - id: deploy
+        uses: actions/deploy-pages@v5

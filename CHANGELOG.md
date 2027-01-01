@@ -1,8 +1,14 @@
 # Changelog
 
-## 1.14
+## 1.15
 
 The first public version. Until 1.12 the app was called Yoink.
+
+- Linux: installs from an .rpm, a .deb or a Flatpak, and is updated with the rest of the system. No need to clone the repository any more.
+- Android: **Accounts → Update** says when there is a newer Satchel, and downloads it.
+- A page to download it from: https://abdallahhadjidj.github.io/satchel/
+
+## 1.14
 
 - Instagram: look up a hashtag, such as `#space`, or tap one in a caption, to see everyone's posts with it, popular or latest first. Several, such as `#space #mars`, show the posts that have all of them.
 - The platform is chosen from a menu.

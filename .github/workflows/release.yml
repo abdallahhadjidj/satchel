@@ -1,0 +1,39 @@
+# A version tag, such as v1.15, makes a draft release with the Linux packages. The Android app is signed on the
+# maintainer's own computer: attach it as satchel.apk (`make apk`), then publish. site.yml does the rest.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    uses: ./.github/workflows/ci.yml
+
+  draft:
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag is the version
+        run: test "$GITHUB_REF_NAME" = "v$(sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml)"
+      - name: Build and sign the packages
+        env:
+          KEY: ${{ secrets.PACKAGE_SIGNING_KEY }}
+        run: |
+          test -n "$KEY" || { echo "::error::The secret PACKAGE_SIGNING_KEY is missing"; exit 1; }
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/key.asc"
+          make packages SIGNING_KEY="$RUNNER_TEMP/key.asc"
+      - name: Make the draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          awk -v v="## $version" '$0 == v {on = 1; next} /^## / {on = 0} on' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          gh release create "$GITHUB_REF_NAME" --draft --verify-tag --title "Satchel $version" --notes-file "$RUNNER_TEMP/notes.md" \
+            dist/satchel.rpm dist/satchel.deb

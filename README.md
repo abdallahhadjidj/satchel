@@ -7,7 +7,7 @@ View and save media from TikTok and Instagram, on Android and Linux. Everything 
   <img src="docs/images/android-profile.png" width="21%" alt="The same profile in the Android app">
 </p>
 
-[Install on Android](#android) · [Install on Linux](#linux) · [Use it responsibly](#use-it-responsibly) · [Changelog](CHANGELOG.md)
+**[Download](https://abdallahhadjidj.github.io/satchel/)** · [Android](#android) · [Linux](#linux) · [Use it responsibly](#use-it-responsibly) · [Changelog](CHANGELOG.md)
 
 ## What it does
 
@@ -35,36 +35,27 @@ Satchel is not affiliated with TikTok or Instagram.
 
 ## Android
 
-Needs Android 7 or newer on a 64-bit phone. Download the APK from this repository's **Releases** page and open it on the phone; Android asks once whether to allow apps from there. You can also build it yourself.
+Needs Android 7 or newer on a 64-bit phone. [Download the APK](https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.apk) and open it on the phone; Android asks once whether to allow apps from there. If it says that the developer isn't verified, [the page explains what to do](https://abdallahhadjidj.github.io/satchel/#android-help).
 
 TikTok works without an account. For Instagram, open **Accounts** and sign in on its own page. The session stays on the phone.
 
-When lookups stop working, a platform has usually changed something: **Accounts → Update** fetches a newer gallery-dl without a new APK.
-
-### Build it
-
-Needs JDK 21, the Android SDK (platform 36) and Python 3.14. By default they are expected in `~/Android/jdk` and `~/Android/Sdk`.
-
-```bash
-make apk
-```
-
-It needs a signing key of your own, named `satchel`, which is read from `~/Android/satchel/signing.properties` (`storeFile=`, `password=`). Keep a backup: Android only installs an update signed with the same key. For the emulator, run `./gradlew assembleDebug -Pabi=x86_64` in `android/`.
+**Accounts → Update** says when there is a newer Satchel. It also fetches a newer gallery-dl, which usually helps when lookups stop working because a platform changed something.
 
 ## Linux
 
-Needs GTK 4, WebKitGTK 6 and PyGObject, which Fedora Workstation already has. It was only tried on Fedora.
+| | |
+| --- | --- |
+| Fedora 44 or newer | [Download the .rpm](https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.rpm) and open it |
+| Ubuntu 24.04, Debian 13, Mint 22 or newer | [Download the .deb](https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.deb) and open it |
+| Any other distro, with Flatpak | The command below |
 
 ```bash
-git clone https://github.com/abdallahhadjidj/satchel.git
-cd satchel
-make desktop            # run it
-make desktop-install    # add it to the app menu
+flatpak install --from https://abdallahhadjidj.github.io/satchel/satchel.flatpakref
 ```
 
-The menu entry runs Satchel from this folder, so keep the folder where it is, or install again after moving it.
+All three also add Satchel's own package repository, so updates come with the rest of the system.
 
-Open **Accounts → Import cookies.txt** and choose the files exported from your browser. They are kept in `~/.local/share/satchel`, and saved media goes to `Downloads/Satchel`.
+Open **Accounts → Import cookies.txt** and choose the files exported from your browser. They are kept in `~/.local/share/satchel` (the Flatpak has its own folder, `~/.var/app/io.github.abdallahhadjidj.Satchel`), and saved media goes to `Downloads/Satchel`.
 
 ### Library
 
@@ -84,6 +75,8 @@ Links, captions and collections are in `~/.local/share/satchel/data/library.db`,
 src/satchel/     shared by every app: lookups, downloads, ZIPs and the pages
 android/       the Android app
 desktop/       the Linux app
+packaging/     the Linux packages and the download page's build
+site/          the download page
 tools/         a browser preview for working on the pages
 tests/
 ```
@@ -115,6 +108,26 @@ make preview
 ```
 
 The preview reads cookies from `data/tiktok_cookies.txt` and `data/instagram_cookies.txt` (Netscape format) if they exist. These files give full access to those accounts: keep them private and out of git.
+
+### Run the Linux app from the source
+
+Needs GTK 4, WebKitGTK 6 and PyGObject, which Fedora Workstation already has.
+
+```bash
+make desktop            # run it
+make desktop-install    # add it to the app menu; it keeps running from this folder
+make packages           # build the .rpm, the .deb and the Flatpak into dist/ (needs podman)
+```
+
+### Build the Android app
+
+Needs JDK 21, the Android SDK (platform 36) and Python 3.14. By default they are expected in `~/Android/jdk` and `~/Android/Sdk`.
+
+```bash
+make apk                # dist/satchel.apk
+```
+
+It needs a signing key of your own, named `satchel`, which is read from `~/Android/satchel/signing.properties` (`storeFile=`, `password=`). Keep a backup: Android only installs an update signed with the same key. For the emulator, run `./gradlew assembleDebug -Pabi=x86_64` in `android/`.
 
 [Contributing](CONTRIBUTING.md) says what helps, and [Security](SECURITY.md) how to report a problem privately.
 

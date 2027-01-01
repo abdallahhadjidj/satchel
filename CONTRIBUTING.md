@@ -36,3 +36,16 @@ Cookies and data exports give access to your account or say a lot about you. Kee
 ## License
 
 What you contribute is published under the [GPL, version 2](LICENSE), like the rest.
+
+## Releasing a version
+
+For the maintainer. The Android key stays on their computer, so that part is done by hand.
+
+1. Set the version in `pyproject.toml`, `android/app/build.gradle.kts` (with `versionCode` one higher) and `.github/ISSUE_TEMPLATE/bug.yml`, and describe it at the top of `CHANGELOG.md`. A test checks that they agree.
+2. `make apk`, and try it on a phone.
+3. Push `main`, then a tag such as `v1.15`. GitHub runs the tests and makes a draft release with the `.rpm` and the `.deb`.
+4. Attach `dist/satchel.apk` to the draft and publish it. GitHub then updates the download page and the repositories that Linux systems get their updates from.
+
+The packages are signed with the secret `PACKAGE_SIGNING_KEY`; its public half is `packaging/satchel.asc`. Keep both keys backed up: with another key, nobody gets updates any more.
+
+After changing only the page, run the workflow **Site** by hand.
