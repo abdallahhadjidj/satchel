@@ -33,6 +33,7 @@ def create_app() -> Flask:
     app.json.sort_keys = False
     app.config["MAX_CONTENT_LENGTH"] = 1_048_576
     app.config["DEVICE"] = "phone"          # set by host.start(): "phone" or "computer"
+    app.config["VERSION"] = ""             # of the app, if it has to say when there is a newer one
     app.config["READER"] = None           # set by host.start(): its wake() has new links in the library read
     security.init_app(app)
     web.init_app(app)

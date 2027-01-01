@@ -1707,6 +1707,8 @@ body:not(.tag-page) .filter-pills.tag-order { display: none; }
 .account { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.2rem 1rem; padding: 0.9rem 1rem; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface); }
 .account span { grid-row: 2; color: var(--text-muted); font-size: 0.8rem; }
 .account .btn-solid { grid-column: 2; grid-row: 1 / span 2; padding: 0.55rem 1rem; }
+.account a.btn-solid { text-decoration: none; }
+.account.newer { border-color: var(--text); }
 .account .pv-link-btn { grid-column: 1 / -1; justify-self: start; }
 .accounts > .pv-link-btn { align-self: start; padding: 0.4rem 0; font-size: 0.85rem; }
 

@@ -70,8 +70,9 @@ class MainActivity : Activity() {
         thread(name = "satchel-start") {
             try {
                 if (!Python.isStarted()) Python.start(AndroidPlatform(applicationContext))
+                val version = packageManager.getPackageInfo(packageName, 0).versionName ?: ""
                 satchel = Python.getInstance().getModule("satchel.host")
-                val (url, cookie) = satchel.callAttr("start", filesDir.path).asList().map { it.toString() }
+                val (url, cookie) = satchel.callAttr("start", filesDir.path, "phone", version).asList().map { it.toString() }
                 runOnUiThread { open(url, cookie) }
             } catch (e: Exception) {
                 Log.e(TAG, "start failed", e)
@@ -236,7 +237,7 @@ class MainActivity : Activity() {
                 }
                 "importCookies" -> pickFiles(id, PICK_COOKIES)
                 "readExport" -> pickFiles(id, PICK_EXPORT)
-                "updateDownloader" -> python(id) { satchel.callAttr("update_downloader").toString() }
+                "checkUpdates" -> python(id) { satchel.callAttr("check_updates").toString() }
                 else -> answer(id, false, "This version of the app can't do that.")
             }
         }

@@ -8,7 +8,7 @@
     for (const button of buttons) {
         button.addEventListener("click", async () => {
             buttons.forEach((b) => { b.disabled = true; });
-            status.textContent = button.dataset.call === "updateDownloader" ? "Checking for an update…" : "";
+            status.textContent = ["checkUpdates", "updateDownloader"].includes(button.dataset.call) ? "Checking for an update…" : "";
             try {
                 const message = await window.satchelApp.call(button.dataset.call, button.dataset.arg || "");
                 sessionStorage.setItem("accounts", message);

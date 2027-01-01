@@ -21,6 +21,8 @@ from pathlib import Path
 PORT = 47653
 PYPI = "https://pypi.org/pypi/gallery-dl/json"
 MAX_WHEEL = 20_000_000
+RELEASE = "https://api.github.com/repos/abdallahhadjidj/satchel/releases/latest"
+APK = "https://github.com/abdallahhadjidj/satchel/releases/download/"
 
 _started = None
 _updates = None          # folder holding a newer gallery-dl than the bundled one
@@ -51,8 +53,9 @@ def prepare(files_dir):
     _use_newest_downloader()
 
 
-def start(files_dir, device="phone"):
-    """Start the server once. Returns [address, session cookie]. `device` is the word the pages use.
+def start(files_dir, device="phone", version=""):
+    """Start the server once. Returns [address, session cookie]. `device` is the word the pages use, and
+    `version` is the app's own, for apps that the system doesn't update.
 
     Other apps can reach 127.0.0.1 too, so the server answers only requests with this cookie,
     which is made anew for each launch.
@@ -73,7 +76,7 @@ def start(files_dir, device="phone"):
     from .archive import prune_loop
     from .reader import Reader
     from .security import session_cookie
-    app.config.update(DEVICE=device, READER=Reader())
+    app.config.update(DEVICE=device, VERSION=version, READER=Reader())
     app.config["READER"].start()
     sock = _listen()
     port = sock.getsockname()[1]
@@ -214,3 +217,43 @@ def update_downloader():
             archive.extractall(part, [n for n in archive.namelist() if n.startswith("gallery_dl/")])
         part.replace(target)
     return f"gallery-dl {latest} is ready. Close Satchel and open it again to use it."
+
+
+# ---------------------------------------------------------------- newer versions of the app
+
+def _find_newer_app():
+    """Look for a newer APK on GitHub, for the notice on the Accounts page. Returns whether there is one."""
+    import requests
+
+    from .app import app
+    found = requests.get(RELEASE, timeout=20)
+    if found.status_code == 404:                # nothing released yet
+        return False
+    found.raise_for_status()
+    found = found.json()
+    version = str(found["tag_name"]).removeprefix("v")
+    url = next((a["browser_download_url"] for a in found["assets"] if a["name"] == "satchel.apk"), "")
+    if not re.fullmatch(r"\d+(\.\d+)+", version) or not url.startswith(APK) or _version(version) <= _version(app.config["VERSION"]):
+        app.config["NEWER"] = None
+        return False
+    app.config["NEWER"] = {"version": version, "url": url}
+    return True
+
+
+def check_updates():
+    """For the Android app's Update button: a newer app, and a newer gallery-dl. Returns what to say."""
+    said, failed = [], 0
+    try:
+        if not _find_newer_app():
+            said.append("This is the newest Satchel.")
+    except Exception:
+        failed += 1
+        said.append("Couldn't check for a newer Satchel.")
+    try:
+        said.append(update_downloader())
+    except Exception:
+        failed += 1
+        said.append("Couldn't check for a newer gallery-dl.")
+    if failed == 2:
+        raise ConnectionError("nothing could be checked")
+    return " ".join(said)

@@ -27,10 +27,18 @@
         {% endfor %}
         {% if config.DEVICE == "phone" %}<p>If a platform refuses the sign-in page, import a cookies.txt file instead.</p>{% endif %}
         <button class="{{ "pv-link-btn" if config.DEVICE == "phone" else "btn-solid" }}" type="button" data-call="importCookies">Import cookies.txt</button>
+        {% if newer %}
+        <section class="account newer">
+            <strong>Satchel {{ newer.version }} is out</strong>
+            <span>Open the file after the download. Your library and sign-ins stay.</span>
+            <a class="btn-solid" href="{{ newer.url }}">Download</a>
+        </section>
+        {% endif %}
         <section class="account">
-            <strong>Downloader</strong>
+            {% if config.VERSION %}<strong>Satchel {{ config.VERSION }}</strong>
+            {% else %}<strong>Downloader</strong>{% endif %}
             <span>gallery-dl {{ downloader_version }}</span>
-            <button class="btn-solid" type="button" data-call="updateDownloader">Update</button>
+            <button class="btn-solid" type="button" data-call="{{ "checkUpdates" if config.VERSION else "updateDownloader" }}">Update</button>
         </section>
         <p id="accounts-status" class="gate-error" role="status"></p>
         <a class="pv-link-btn" href="/">Back to {{ app_name }}</a>

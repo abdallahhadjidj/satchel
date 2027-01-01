@@ -45,8 +45,6 @@ def test_only_the_apps_own_web_view_is_signed_in(tmp_path):
 BROKEN_UPDATE = """
 import sys
 from pathlib import Path
-
-import pytest
 from satchel import host
 updates = Path(sys.argv[1]) / "gallery-dl"
 (updates / "999.0" / "gallery_dl").mkdir(parents=True)
@@ -68,8 +66,6 @@ def test_a_broken_downloader_update_is_dropped(tmp_path):
 OLD_LIBRARY = """
 import sys
 from pathlib import Path
-
-import pytest
 data = Path(sys.argv[1]) / "data"
 data.mkdir()
 from satchel import host
@@ -90,3 +86,55 @@ def test_the_library_of_the_version_before_is_kept_on_phones(tmp_path, device, f
         [sys.executable, "-c", OLD_LIBRARY, str(tmp_path), device], capture_output=True, text=True, timeout=60, check=False,
         env={"PYTHONPATH": str(ROOT / "src"), "HOME": str(tmp_path)})
     assert result.stdout.strip() == found, result.stderr
+
+
+NEWER_APP = """
+import json, sys
+import requests
+from satchel import host
+address, cookie = host.start(sys.argv[1], "phone", "1.15")
+
+class Answer:
+    def __init__(self, status, body=None):
+        self.status_code, self.body = status, body
+    def json(self):
+        return self.body
+    def raise_for_status(self):
+        assert self.status_code < 400, self.status_code
+
+def release(tag, url=host.APK + "v9/satchel.apk"):
+    return Answer(200, {"tag_name": tag, "assets": [{"name": "satchel.rpm", "browser_download_url": "x"},
+                                                    {"name": "satchel.apk", "browser_download_url": url}]})
+
+def page():
+    from satchel.app import app
+    with app.test_client() as client:
+        client.set_cookie(*cookie.split(";")[0].split("=", 1), domain="127.0.0.1")
+        return client.get("/accounts", base_url=address).get_data(as_text=True)
+
+host.update_downloader = lambda: "downloader checked"
+for answer, newer in ((release("v1.16"), True), (release("v1.15"), False), (release("v1.9"), False), (release("v1.100"), True),
+                      (release("v2.0", "https://example.test/satchel.apk"), False), (release("nightly"), False), (Answer(404), False)):
+    requests.get = lambda *_, **__: answer
+    message = host.check_updates()
+    assert "downloader checked" in message and ("newest Satchel" in message) != newer, message
+    assert (" is out" in page()) == newer, page()
+assert "Satchel 1.15" in page()
+
+def offline(*_, **__):
+    raise requests.ConnectionError
+requests.get = offline
+assert host.check_updates() == "Couldn't check for a newer Satchel. downloader checked"
+host.update_downloader = offline
+try:
+    host.check_updates()
+except ConnectionError:
+    print("ok")
+"""
+
+
+def test_the_android_app_says_when_there_is_a_newer_one(tmp_path):
+    result = subprocess.run(
+        [sys.executable, "-c", NEWER_APP, str(tmp_path)], capture_output=True, text=True, timeout=60, check=False,
+        env={"PYTHONPATH": str(ROOT / "src"), "HOME": str(tmp_path)})
+    assert result.stdout.strip() == "ok", result.stderr
