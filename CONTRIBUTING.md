@@ -12,7 +12,7 @@ make test       # tests and linter
 make preview    # the pages in a browser, without building an app
 ```
 
-[How it is built](README.md#how-it-is-built) says which file does what. The Linux app runs with `make desktop`; the README also says what the Windows and Android apps need.
+[How Satchel is built](docs/building.md) says which file does what, and how to run and build each app.
 
 ## Changes
 
