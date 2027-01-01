@@ -1,5 +1,7 @@
 """The part every app uses, run in its own process."""
 
+import hashlib
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -38,7 +40,7 @@ assert isinstance(_http_session(), requests.Session)
 def test_only_the_apps_own_web_view_is_signed_in(tmp_path):
     result = subprocess.run(
         [sys.executable, "-c", SCRIPT, str(tmp_path)], capture_output=True, text=True, timeout=60, check=False,
-        env={"PYTHONPATH": str(ROOT / "src"), "HOME": str(tmp_path)})
+        env={**os.environ, "PYTHONPATH": str(ROOT / "src"), "HOME": str(tmp_path)})
     assert result.returncode == 0, result.stderr
 
 
@@ -59,7 +61,7 @@ assert not (updates / "999.0").exists()
 def test_a_broken_downloader_update_is_dropped(tmp_path):
     result = subprocess.run(
         [sys.executable, "-c", BROKEN_UPDATE, str(tmp_path)], capture_output=True, text=True, timeout=60, check=False,
-        env={"PYTHONPATH": str(ROOT / "src"), "HOME": str(tmp_path)})
+        env={**os.environ, "PYTHONPATH": str(ROOT / "src"), "HOME": str(tmp_path)})
     assert result.returncode == 0, result.stderr
 
 
@@ -84,7 +86,7 @@ print(library.overview()["posts"], (data / "people.db").exists())
 def test_the_library_of_the_version_before_is_kept_on_phones(tmp_path, device, found):
     result = subprocess.run(
         [sys.executable, "-c", OLD_LIBRARY, str(tmp_path), device], capture_output=True, text=True, timeout=60, check=False,
-        env={"PYTHONPATH": str(ROOT / "src"), "HOME": str(tmp_path)})
+        env={**os.environ, "PYTHONPATH": str(ROOT / "src"), "HOME": str(tmp_path)})
     assert result.stdout.strip() == found, result.stderr
 
 
@@ -92,7 +94,8 @@ NEWER_APP = """
 import json, sys
 import requests
 from satchel import host
-address, cookie = host.start(sys.argv[1], "phone", "1.15")
+device, host.APP_FILE = sys.argv[2:]
+address, cookie = host.start(sys.argv[1], device, "1.15")
 
 class Answer:
     def __init__(self, status, body=None):
@@ -102,9 +105,9 @@ class Answer:
     def raise_for_status(self):
         assert self.status_code < 400, self.status_code
 
-def release(tag, url=host.APK + "v9/satchel.apk"):
+def release(tag, url=host.DOWNLOADS + "v9/" + host.APP_FILE):
     return Answer(200, {"tag_name": tag, "assets": [{"name": "satchel.rpm", "browser_download_url": "x"},
-                                                    {"name": "satchel.apk", "browser_download_url": url}]})
+                                                    {"name": host.APP_FILE, "browser_download_url": url}]})
 
 def page():
     from satchel.app import app
@@ -119,6 +122,7 @@ for answer, newer in ((release("v1.16"), True), (release("v1.15"), False), (rele
     message = host.check_updates()
     assert "downloader checked" in message and ("newest Satchel" in message) != newer, message
     assert (" is out" in page()) == newer, page()
+    assert ("installUpdate" in page()) == (newer and device == "computer"), page()
 assert "Satchel 1.15" in page()
 
 def offline(*_, **__):
@@ -133,8 +137,49 @@ except ConnectionError:
 """
 
 
-def test_the_android_app_says_when_there_is_a_newer_one(tmp_path):
+@pytest.mark.parametrize("device, file", [("phone", "satchel.apk"), ("computer", "satchel-setup.exe")])
+def test_the_app_says_when_there_is_a_newer_one(tmp_path, device, file):
     result = subprocess.run(
-        [sys.executable, "-c", NEWER_APP, str(tmp_path)], capture_output=True, text=True, timeout=60, check=False,
-        env={"PYTHONPATH": str(ROOT / "src"), "HOME": str(tmp_path)})
+        [sys.executable, "-c", NEWER_APP, str(tmp_path), device, file], capture_output=True, text=True, timeout=60, check=False,
+        env={**os.environ, "PYTHONPATH": str(ROOT / "src"), "HOME": str(tmp_path)})
     assert result.stdout.strip() == "ok", result.stderr
+
+
+class Download:
+    """What requests.get() gives for the installer."""
+
+    def __init__(self, body):
+        self.body = body
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_):
+        return False
+
+    def raise_for_status(self):
+        pass
+
+    def iter_content(self, _size):
+        return iter([self.body[:3], self.body[3:]])
+
+
+def test_an_update_is_only_kept_when_it_is_the_listed_file(tmp_path, monkeypatch):
+    import requests
+
+    from satchel import host
+    from satchel.app import app
+    monkeypatch.setattr(requests, "get", lambda *_, **__: Download(b"installer"))
+    newer = {"version": "9.0", "url": "https://example.test/x", "digest": f"sha256:{hashlib.sha256(b'installer').hexdigest()}"}
+    monkeypatch.setitem(app.config, "NEWER", newer)
+    folder = tmp_path / "update"
+    assert host.fetch_newer_app(folder).read_bytes() == b"installer"
+    for digest in ("", "md5:x", f"sha256:{'0' * 64}"):
+        monkeypatch.setitem(app.config, "NEWER", {**newer, "digest": digest})
+        with pytest.raises(ValueError, match="damaged|nothing to check"):
+            host.fetch_newer_app(folder)
+    assert not list(folder.iterdir())
+    monkeypatch.setitem(app.config, "NEWER", newer)
+    monkeypatch.setattr(host, "MAX_APP", 5)
+    with pytest.raises(ValueError, match="too large"):
+        host.fetch_newer_app(folder)

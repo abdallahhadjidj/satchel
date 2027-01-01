@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#000000">
     <title>Accounts — {{ app_name }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ asset('img/favicon.svg') }}">
     <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     {% if config.DEVICE == "computer" %}<link rel="stylesheet" href="{{ asset('css/desktop.css') }}">{% endif %}
@@ -30,8 +31,10 @@
         {% if newer %}
         <section class="account newer">
             <strong>Satchel {{ newer.version }} is out</strong>
-            <span>Open the file after the download. Your library and sign-ins stay.</span>
+            {% if config.DEVICE == "phone" %}<span>Open the file after the download. Your library and sign-ins stay.</span>
             <a class="btn-solid" href="{{ newer.url }}">Download</a>
+            {% else %}<span>Satchel closes, updates itself and opens again. Your library and sign-ins stay.</span>
+            <button class="btn-solid" type="button" data-call="installUpdate">Install</button>{% endif %}
         </section>
         {% endif %}
         <section class="account">

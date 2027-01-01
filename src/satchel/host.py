@@ -22,7 +22,9 @@ PORT = 47653
 PYPI = "https://pypi.org/pypi/gallery-dl/json"
 MAX_WHEEL = 20_000_000
 RELEASE = "https://api.github.com/repos/abdallahhadjidj/satchel/releases/latest"
-APK = "https://github.com/abdallahhadjidj/satchel/releases/download/"
+DOWNLOADS = "https://github.com/abdallahhadjidj/satchel/releases/download/"
+APP_FILE = "satchel-setup.exe" if sys.platform == "win32" else "satchel.apk"        # the systems that don't update it themselves
+MAX_APP = 300_000_000
 
 _started = None
 _updates = None          # folder holding a newer gallery-dl than the bundled one
@@ -224,7 +226,7 @@ def update_downloader():
 # ---------------------------------------------------------------- newer versions of the app
 
 def _find_newer_app():
-    """Look for a newer APK on GitHub, for the notice on the Accounts page. Returns whether there is one."""
+    """Look for a newer app on GitHub, for the notice on the Accounts page. Returns whether there is one."""
     import requests
 
     from .app import app
@@ -234,16 +236,43 @@ def _find_newer_app():
     found.raise_for_status()
     found = found.json()
     version = str(found["tag_name"]).removeprefix("v")
-    url = next((a["browser_download_url"] for a in found["assets"] if a["name"] == "satchel.apk"), "")
-    if not re.fullmatch(r"\d+(\.\d+)+", version) or not url.startswith(APK) or _version(version) <= _version(app.config["VERSION"]):
+    file = next((a for a in found["assets"] if a["name"] == APP_FILE), {})
+    url = file.get("browser_download_url", "")
+    if not re.fullmatch(r"\d+(\.\d+)+", version) or not url.startswith(DOWNLOADS) or _version(version) <= _version(app.config["VERSION"]):
         app.config["NEWER"] = None
         return False
-    app.config["NEWER"] = {"version": version, "url": url}
+    app.config["NEWER"] = {"version": version, "url": url, "digest": file.get("digest") or ""}
     return True
 
 
+def fetch_newer_app(folder):
+    """Download the installer that the notice is about into `folder`, and check it. Returns its path."""
+    import requests
+
+    from .app import app
+    newer = app.config.get("NEWER")
+    if not newer or not re.fullmatch(r"sha256:[0-9a-f]{64}", newer["digest"]):
+        raise ValueError("there is nothing to check the update against")
+    folder = Path(folder)
+    shutil.rmtree(folder, ignore_errors=True)
+    folder.mkdir(parents=True)
+    target, got, size = folder / APP_FILE, hashlib.sha256(), 0
+    with requests.get(newer["url"], timeout=60, stream=True) as answer, target.open("wb") as out:
+        answer.raise_for_status()
+        for chunk in answer.iter_content(256 * 1024):
+            size += len(chunk)
+            if size > MAX_APP:
+                raise ValueError("the update is too large")
+            got.update(chunk)
+            out.write(chunk)
+    if f"sha256:{got.hexdigest()}" != newer["digest"]:
+        target.unlink()
+        raise ValueError("the update arrived damaged")
+    return target
+
+
 def check_updates():
-    """For the Android app's Update button: a newer app, and a newer gallery-dl. Returns what to say."""
+    """For the Update button on Android and Windows: a newer app, and a newer gallery-dl. Returns what to say."""
     said, failed = [], 0
     try:
         if not _find_newer_app():

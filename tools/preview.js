@@ -9,6 +9,7 @@
  *     importCookies     let the person pick a cookies.txt file
  *     readExport        let the person pick a data export; run satchel.exports.stage(paths) and answer with its JSON
  *     updateDownloader  run satchel.host.update_downloader(); apps the system doesn't update: checkUpdates, check_updates()
+ *     installUpdate     for a newer app that checkUpdates found: satchel.host.fetch_newer_app(folder), then start it
  *   readClipboard()         return the clipboard's text, or a promise of it
  *   tick()                  a short buzz (optional)
  */
