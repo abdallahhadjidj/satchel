@@ -28,6 +28,8 @@ class Saver:
     def __init__(self, address: str, cookie: str, folder: Path):
         self.address, self.folder = address, folder
         self.cookie = cookie.split(";")[0]
+        for part in folder.glob(".*.part"):         # of a save that was cut off when Satchel closed
+            part.unlink(missing_ok=True)
 
     def _open(self, path):
         if not path.startswith("/"):

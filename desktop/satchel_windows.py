@@ -632,6 +632,7 @@ class Window(PageRequests):
             dialog = OpenFileDialog()
             dialog.Title, dialog.Multiselect = title, True
             dialog.Filter = "All files|*.*"
+            dialog.InitialDirectory = str(downloads().parent)       # where browsers put such files
             picked = list(dialog.FileNames) if dialog.ShowDialog(self.form) == DialogResult.OK else []
             dialog.Dispose()
             if picked:

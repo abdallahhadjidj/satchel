@@ -3,8 +3,30 @@
 (() => {
     "use strict";
     const tell = (command) => window.chrome.webview.postMessage(command);
+    let question = null;
+    let before = null;                      // what had the keyboard
+
+    // WebView2 often keeps the press of Escape to itself, and the page only hears of the release.
+    let pressed = false;
+    let small = -Infinity;
+    window.addEventListener("keydown", (e) => { if (e.key === "Escape") pressed = true; }, true);
+    document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) small = performance.now(); });
+    window.addEventListener("keyup", (e) => {
+        if (e.key !== "Escape") return;
+        const heard = pressed || performance.now() - small < 1000;       // it ended full screen: that was all
+        pressed = false;
+        if (heard) return;
+        (document.activeElement || document.body).dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", code: "Escape", bubbles: true, cancelable: true, composed: true }));
+        pressed = false;
+    }, true);
 
     window.addEventListener("keydown", (e) => {
+        if (question && e.key === "Escape") {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            window.satchelKeepSaving();
+            return;
+        }
         const key = `${e.ctrlKey ? "Ctrl+" : ""}${e.altKey ? "Alt+" : ""}${e.key}`;
         const command = { "Alt+ArrowLeft": "back", F5: "reload", "Ctrl+r": "reload", F11: "fullscreen", "Ctrl+w": "close", "Ctrl+q": "close" }[key];
         if (!command) return;
@@ -23,8 +45,6 @@
         button:hover { background: #1a1a1a; border-color: #a3a3a3; }
         button:focus-visible { outline: 1.5px solid #fff; outline-offset: 2px; }
         .solid, .solid:hover { background: #fff; border-color: #fff; color: #000; }`;
-    let question = null;
-    let before = null;
 
     window.satchelAskToClose = () => {
         if (question) return;
@@ -38,7 +58,6 @@
         keep.addEventListener("click", () => window.satchelKeepSaving());
         inside.addEventListener("keydown", (e) => {
             e.stopPropagation();
-            if (e.key === "Escape") window.satchelKeepSaving();
             if (e.key === "Tab") {                      // stays within the question
                 e.preventDefault();
                 (inside.activeElement === keep ? close : keep).focus();
