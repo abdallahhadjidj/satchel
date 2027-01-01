@@ -1,6 +1,12 @@
+import mimetypes
+import os
+from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
 import pytest
+
+from satchel import archive
+from satchel.app import create_app
 
 
 def test_profile_address_serves_the_app(client):
@@ -90,3 +96,31 @@ def test_a_hashtag_on_instagram(client, monkeypatch):
     assert [(p["user"], p["thumb"]) for p in found["posts"]] == [("ana", "/files/instagram/ana/thumbs/C0.jpg"), ("ben", "/files/instagram/ben/thumbs/C1.jpg")]
     both = client.get("/tag/instagram?tag=%23sky%20%23sea&order=latest").json
     assert [p["user"] for p in both["posts"]] == ["ben"] and tabs == ["top", "recent"] and asked[1] == asked[0]
+
+
+def test_scripts_are_sent_as_scripts_whatever_the_system_thinks(client):
+    mimetypes.add_type("text/plain", ".js")             # as some programs do to Windows
+    try:
+        create_app()
+        assert client.get("/static/js/app.js").mimetype == "text/javascript"
+    finally:
+        mimetypes.add_type("text/javascript", ".js")
+
+
+def test_a_file_in_use_does_not_stop_the_cleanup(monkeypatch):
+    old = [archive.ZIP_DIR / f"old{n}.zip" for n in range(2)]
+    for path in old:
+        path.write_bytes(b"x")
+        os.utime(path, (1, 1))
+    unlink = Path.unlink
+
+    def busy(path, missing_ok=False):
+        if path == old[0]:
+            raise PermissionError("in use")
+        unlink(path, missing_ok)
+    with monkeypatch.context() as patch:
+        patch.setattr(Path, "unlink", busy)
+        archive.prune()
+    assert old[0].exists() and not old[1].exists()
+    archive.prune()
+    assert not old[0].exists()

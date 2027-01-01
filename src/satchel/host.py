@@ -34,7 +34,9 @@ def _listen():
     """A socket only this device can reach, on the usual port when it is free."""
     for port in (PORT, 0):
         sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-        sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        # On Windows, SO_REUSEADDR would let another program listen on this port, too.
+        option = getattr(socket, "SO_EXCLUSIVEADDRUSE", socket.SO_REUSEADDR)
+        sock.setsockopt(socket.SOL_SOCKET, option, 1)
         try:
             sock.bind(("127.0.0.1", port))
             sock.listen(64)

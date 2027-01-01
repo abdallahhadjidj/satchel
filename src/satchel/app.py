@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import mimetypes
 import re
 
 from flask import Flask
@@ -26,8 +27,15 @@ def _configure_logging() -> None:
     logging.getLogger("werkzeug").addFilter(_WerkzeugAccessFilter())
 
 
+# Windows lets other programs change these, and a browser doesn't run a script that is sent as plain text.
+TYPES = {".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".png": "image/png",
+         ".jpg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4"}
+
+
 def create_app() -> Flask:
     _configure_logging()
+    for ending, kind in TYPES.items():
+        mimetypes.add_type(kind, ending)
     app = Flask("satchel.app", template_folder=str(PKG_DIR / "templates"),
                 static_folder=str(PKG_DIR / "static"))
     app.json.sort_keys = False

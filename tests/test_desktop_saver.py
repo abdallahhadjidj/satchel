@@ -55,3 +55,8 @@ def test_zip_jobs(saver):
 def test_names_never_leave_the_folder(tmp_path, name):
     path = free_path(tmp_path, name)
     assert path.parent == tmp_path and not path.name.startswith(".")
+
+
+def test_names_that_windows_does_not_allow(tmp_path):
+    names = ["con.mp4", "LPT1", "what?.jpg", "a. . ", "...", "console.mp4"]
+    assert [free_path(tmp_path, name).name for name in names] == ["_con.mp4", "_LPT1", "what_.jpg", "a", "file", "console.mp4"]

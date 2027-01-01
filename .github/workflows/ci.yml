@@ -24,6 +24,18 @@ jobs:
       - run: ruff check src tests tools desktop
       - run: for file in src/satchel/static/js/*.js tools/*.js desktop/*.js site/*.js; do node --check "$file" || exit 1; done
 
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: python -m pytest -q
+
   android:
     runs-on: ubuntu-latest
     steps:

@@ -10,7 +10,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 from .config import DATA_DIR, PLATFORMS, USER_OK
-from .helpers import log
+from .helpers import discard, log
 from .links import parse_direct_url, post_url
 from .media import _save
 from .state import COVERS
@@ -174,7 +174,7 @@ def forget(keys):
         for table in ("collected", "bookmarks"):
             con.executemany(f"DELETE FROM {table} WHERE platform = ? AND pid = ?", keys)
     for platform, pid in keys:
-        picture_path(platform, pid).unlink(missing_ok=True)
+        discard(picture_path(platform, pid))
 
 
 def where(keys):

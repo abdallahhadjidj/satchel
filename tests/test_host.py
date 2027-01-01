@@ -28,7 +28,7 @@ host.save_session("instagram", "sessionid=abc=1; csrftoken=x")
 assert accounts().count("Sign out") == 1
 from gallery_dl.util import cookiestxt_load
 from satchel.config import COOKIES
-assert [(c.name, c.value, c.domain) for c in cookiestxt_load(open(COOKIES["instagram"]))] == [
+assert [(c.name, c.value, c.domain) for c in cookiestxt_load(open(COOKIES["instagram"], encoding="utf-8"))] == [
     ("sessionid", "abc=1", ".instagram.com"), ("csrftoken", "x", ".instagram.com")]
 from satchel.media import _http_session
 assert isinstance(_http_session(), requests.Session)

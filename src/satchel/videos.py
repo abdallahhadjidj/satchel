@@ -4,7 +4,6 @@ A player asks for the same video several times with different ranges. Each used 
 to the platform. Here the video is downloaded once into a temporary file, and all of them read from that.
 """
 
-import os
 import re
 import tempfile
 import threading
@@ -32,6 +31,7 @@ class Video:
     def __init__(self, open_at):
         self.open_at = open_at
         self.file = tempfile.TemporaryFile(dir=MEDIA_DIR)       # has no name, so nothing is left behind
+        self.place = threading.Lock()           # held from moving to a place in the file until done there
         self.cond = threading.Condition()
         self.have, self.size, self.type = 0, None, "video/mp4"
         self.goal, self.readers = 0, 0          # download up to there
@@ -60,7 +60,9 @@ class Video:
                     self.size, self.type = size, upstream.headers.get("Content-Type") or self.type
                     self.cond.notify_all()
             for chunk in upstream.iter_content(32 * 1024):
-                os.pwrite(self.file.fileno(), chunk, self.have)
+                with self.place:
+                    self.file.seek(self.have)
+                    self.file.write(chunk)
                 with self.cond:
                     self.have += len(chunk)
                     self.cond.notify_all()
@@ -105,7 +107,9 @@ class Video:
                     time.sleep(0.3)
                     continue
                 tries = 0
-                piece = os.pread(self.file.fileno(), min(there, 256 * 1024), start)
+                with self.place:
+                    self.file.seek(start)
+                    piece = self.file.read(min(there, 256 * 1024))
                 start += len(piece)
                 yield piece
         finally:

@@ -14,7 +14,9 @@ class Refused(Exception):
 
 def free_path(folder: Path, name: str) -> Path:
     """`name` in `folder`, numbered if that file exists already."""
-    name = re.sub(r'[\\/:*?"<>|\x00-\x1f]', "_", name).lstrip(".") or "file"
+    name = re.sub(r'[\\/:*?"<>|\x00-\x1f]', "_", name).lstrip(".").rstrip(". ") or "file"
+    if re.fullmatch(r"(con|prn|aux|nul|com\d|lpt\d)(\..*)?", name, re.IGNORECASE):       # devices, on Windows
+        name = f"_{name}"
     path, count = folder / name, 0
     while path.exists():
         count += 1

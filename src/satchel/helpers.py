@@ -93,6 +93,14 @@ def section_dir(platform: str, key: str, section: str) -> Path:
     return user_dir(platform, key) / section
 
 
+def discard(path):
+    """Delete a file if it is there. Windows refuses while it is being read; cleaning up finds it later."""
+    try:
+        path.unlink(missing_ok=True)
+    except PermissionError:
+        log.info("still in use name=%s", path.name)
+
+
 def touch(platform: str, key: str) -> None:
     d = MEDIA_DIR / platform / key
     d.mkdir(parents=True, exist_ok=True)

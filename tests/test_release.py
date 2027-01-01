@@ -8,15 +8,15 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_every_part_has_the_same_version():
-    version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
-    gradle = (ROOT / "android/app/build.gradle.kts").read_text()
+    version = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf-8"))["project"]["version"]
+    gradle = (ROOT / "android/app/build.gradle.kts").read_text(encoding="utf-8")
     assert re.search(r'versionName = "(.+?)"', gradle)[1] == version
-    assert re.search(r"^## (.+)$", (ROOT / "CHANGELOG.md").read_text(), re.MULTILINE)[1] == version
-    assert f"Satchel {version}" in (ROOT / ".github/ISSUE_TEMPLATE/bug.yml").read_text()
+    assert re.search(r"^## (.+)$", (ROOT / "CHANGELOG.md").read_text(encoding="utf-8"), re.MULTILINE)[1] == version
+    assert f"Satchel {version}" in (ROOT / ".github/ISSUE_TEMPLATE/bug.yml").read_text(encoding="utf-8")
 
 
 def test_the_page_offers_the_files_of_a_release():
-    page = (ROOT / "site/index.html").read_text()
+    page = (ROOT / "site/index.html").read_text(encoding="utf-8")
     offered = set(re.findall(r"/releases/latest/download/([\w.]+)", page))
     assert offered == {"satchel.apk", "satchel.rpm", "satchel.deb"}
     command = re.search(r'id="flatpak">(.+?)</code>', page)[1].replace("<wbr>", "")

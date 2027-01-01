@@ -22,7 +22,7 @@ from .config import (
     ZIP_TTL,
 )
 from .gdl import NotFound
-from .helpers import log, paths_size, section_dir, timed, touch, user_dir
+from .helpers import discard, log, paths_size, section_dir, timed, touch, user_dir
 from .links import section_url
 from .listing import all_metas
 from .media import build_posts, ensure, open_media_stream
@@ -361,7 +361,7 @@ def prune():
                     shutil.rmtree(ud, ignore_errors=True)
     for z in ZIP_DIR.glob("*.zip"):
         if now - z.stat().st_mtime > ZIP_TTL:
-            z.unlink(missing_ok=True)
+            discard(z)
     with JOBS_LOCK:
         for jid in [i for i, j in JOBS.items()
                     if j["state"] != "running" and now - j["created"] > ZIP_TTL]:
