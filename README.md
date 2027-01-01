@@ -43,7 +43,7 @@ TikTok works without an account. For Instagram, open **Accounts** and sign in on
 
 ## Windows
 
-Needs Windows 10 or 11, 64-bit; so far it has been tested on 11. [Download the installer](https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel-setup.exe) and open it; it installs for you only and needs no administrator. Satchel isn't signed yet, so Windows warns about it first: choose **More info**, then **Run anyway**. [The page says more about that](https://abdallahhadjidj.github.io/satchel/#unsigned).
+Needs Windows 10 or 11, 64-bit; so far it has been tested on 11. [Download the installer](https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel-setup.exe) and open it; it installs for you only and needs no administrator. Satchel isn't signed yet, so Edge may hold the download back (**···** → **Keep**, then the small arrow beside **Delete** → **Keep anyway**) and Windows may warn when you open it (**More info** → **Run anyway**). [The page says more about that](https://abdallahhadjidj.github.io/satchel/#unsigned).
 
 TikTok works without an account. For Instagram, open **Accounts → Import cookies.txt** and choose the file exported from your browser. It is kept in `%LOCALAPPDATA%\Satchel`, and saved media goes to `Downloads\Satchel`.
 
