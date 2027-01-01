@@ -34,7 +34,7 @@ desktop: desktop/.venv
 
 APPS := $(HOME)/.local/share/applications
 ICONS := $(HOME)/.local/share/icons/hicolor
-APP := io.github.abdallahhadjidj.Satchel
+APP := io.github.satchelapp.Satchel
 SIZES := 48 128 256
 
 # Menus that are already running keep a list of icons, so tell them to look again.

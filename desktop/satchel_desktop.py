@@ -21,7 +21,7 @@ from gi.repository import Gdk, Gio, GLib, Gtk, JavaScriptCore, Soup, WebKit
 from requests_from_page import PageRequests
 from titlebar import TitleBar, load_style
 
-APP_ID = "io.github.abdallahhadjidj.Satchel"
+APP_ID = "io.github.satchelapp.Satchel"
 log = logging.getLogger("satchel.desktop")
 
 

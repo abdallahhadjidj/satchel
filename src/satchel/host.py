@@ -21,8 +21,8 @@ from pathlib import Path
 PORT = 47653
 PYPI = "https://pypi.org/pypi/gallery-dl/json"
 MAX_WHEEL = 20_000_000
-RELEASE = "https://api.github.com/repos/abdallahhadjidj/satchel/releases/latest"
-DOWNLOADS = "https://github.com/abdallahhadjidj/satchel/releases/download/"
+RELEASE = "https://api.github.com/repos/satchelapp/satchel/releases/latest"
+DOWNLOADS = "https://github.com/satchelapp/satchel/releases/download/"
 APP_FILE = "satchel-setup.exe" if sys.platform == "win32" else "satchel.apk"        # the systems that don't update it themselves
 MAX_APP = 300_000_000
 

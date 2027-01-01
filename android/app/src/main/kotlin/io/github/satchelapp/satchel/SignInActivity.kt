@@ -1,4 +1,4 @@
-package io.github.abdallahhadjidj.satchel
+package io.github.satchelapp.satchel
 
 import android.annotation.SuppressLint
 import android.app.Activity

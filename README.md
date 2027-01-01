@@ -7,7 +7,7 @@ View and save media from TikTok and Instagram, on Android, Windows and Linux. Ev
   <img src="docs/images/android-profile.png" width="21%" alt="The same profile in the Android app">
 </p>
 
-**[Download](https://abdallahhadjidj.github.io/satchel/)** · [Android](#android) · [Windows](#windows) · [Linux](#linux) · [Use it responsibly](#use-it-responsibly) · [Changelog](CHANGELOG.md)
+**[Download](https://satchelapp.github.io/satchel/)** · [Android](#android) · [Windows](#windows) · [Linux](#linux) · [Use it responsibly](#use-it-responsibly) · [Changelog](CHANGELOG.md)
 
 ## What it does
 
@@ -35,7 +35,7 @@ Satchel is not affiliated with TikTok or Instagram.
 
 ## Android
 
-Needs Android 7 or newer on a 64-bit phone. [Download the APK](https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.apk) and open it on the phone; Android asks once whether to allow apps from there. If it says that the developer isn't verified, [the page explains what to do](https://abdallahhadjidj.github.io/satchel/#unverified).
+Needs Android 7 or newer on a 64-bit phone. [Download the APK](https://github.com/satchelapp/satchel/releases/latest/download/satchel.apk) and open it on the phone; Android asks once whether to allow apps from there. If it says that the developer isn't verified, [the page explains what to do](https://satchelapp.github.io/satchel/#unverified).
 
 TikTok works without an account. For Instagram, open **Accounts** and sign in on its own page. The session stays on the phone.
 
@@ -43,7 +43,7 @@ TikTok works without an account. For Instagram, open **Accounts** and sign in on
 
 ## Windows
 
-Needs Windows 10 or 11, 64-bit; so far it has been tested on 11. [Download the installer](https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel-setup.exe) and open it; it installs for you only and needs no administrator. Satchel isn't signed yet, so Edge may hold the download back (**···** → **Keep**, then the small arrow beside **Delete** → **Keep anyway**) and Windows may warn when you open it (**More info** → **Run anyway**). [The page says more about that](https://abdallahhadjidj.github.io/satchel/#unsigned).
+Needs Windows 10 or 11, 64-bit; so far it has been tested on 11. [Download the installer](https://github.com/satchelapp/satchel/releases/latest/download/satchel-setup.exe) and open it; it installs for you only and needs no administrator. Satchel isn't signed yet, so Edge may hold the download back (**···** → **Keep**, then the small arrow beside **Delete** → **Keep anyway**) and Windows may warn when you open it (**More info** → **Run anyway**). [The page says more about that](https://satchelapp.github.io/satchel/#unsigned).
 
 TikTok works without an account. For Instagram, open **Accounts → Import cookies.txt** and choose the file exported from your browser. It is kept in `%LOCALAPPDATA%\Satchel`, and saved media goes to `Downloads\Satchel`.
 
@@ -53,17 +53,17 @@ TikTok works without an account. For Instagram, open **Accounts → Import cooki
 
 | | |
 | --- | --- |
-| Fedora 44 or newer | [Download the .rpm](https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.rpm) and open it |
-| Ubuntu 24.04, Debian 13, Mint 22 or newer | [Download the .deb](https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.deb) and open it |
+| Fedora 44 or newer | [Download the .rpm](https://github.com/satchelapp/satchel/releases/latest/download/satchel.rpm) and open it |
+| Ubuntu 24.04, Debian 13, Mint 22 or newer | [Download the .deb](https://github.com/satchelapp/satchel/releases/latest/download/satchel.deb) and open it |
 | Any other distro, with Flatpak | The command below |
 
 ```bash
-flatpak install --from https://abdallahhadjidj.github.io/satchel/satchel.flatpakref
+flatpak install --from https://satchelapp.github.io/satchel/satchel.flatpakref
 ```
 
 All three also add Satchel's own package repository, so updates come with the rest of the system.
 
-Open **Accounts → Import cookies.txt** and choose the files exported from your browser. They are kept in `~/.local/share/satchel` (the Flatpak has its own folder, `~/.var/app/io.github.abdallahhadjidj.Satchel`), and saved media goes to `Downloads/Satchel`.
+Open **Accounts → Import cookies.txt** and choose the files exported from your browser. They are kept in `~/.local/share/satchel` (the Flatpak has its own folder, `~/.var/app/io.github.satchelapp.Satchel`), and saved media goes to `Downloads/Satchel`.
 
 ### Library
 

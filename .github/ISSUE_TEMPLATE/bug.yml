@@ -20,7 +20,7 @@ body:
     attributes:
       label: Version
       description: Of Satchel, and of Android, Windows or your Linux distribution
-      placeholder: Satchel 1.17, Android 15
+      placeholder: Satchel 1.18, Android 15
     validations:
       required: true
   - type: dropdown

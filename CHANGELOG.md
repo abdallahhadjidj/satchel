@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.18
+
+- Satchel has a new home: https://github.com/satchelapp/satchel, with the download page at https://satchelapp.github.io/satchel/. Versions up to 1.17 look for updates at the old address and won't find any, so download this one once by hand. Later updates work as before.
+- Android: this version is installed next to the old app, not over it. Sign in again, and add the links from the old library that you want to keep before you remove the old app.
+- Flatpak: the app has a new name, `io.github.satchelapp.Satchel`, so install it with the command on the page and remove the old one.
+- Windows, `.rpm` and `.deb`: the new version replaces the old one and keeps the library and sign-ins.
+
 ## 1.17
 
 - **Satchel for Windows** 10 and 11, with the same window and the same features as on Linux. One file to download, no administrator needed. It isn't signed yet, so Windows warns before it runs; the download page says what to do.
@@ -17,7 +24,7 @@ The first public version. Until 1.12 the app was called Yoink.
 
 - Linux: installs from an .rpm, a .deb or a Flatpak, and is updated with the rest of the system. No need to clone the repository any more.
 - Android: **Accounts → Update** says when there is a newer Satchel, and downloads it.
-- A page to download it from: https://abdallahhadjidj.github.io/satchel/
+- A page to download it from: https://satchelapp.github.io/satchel/
 
 ## 1.14
 

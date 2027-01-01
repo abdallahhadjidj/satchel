@@ -20,4 +20,4 @@ def test_the_page_offers_the_files_of_a_release():
     offered = set(re.findall(r"/releases/latest/download/([\w.-]+)", page))
     assert offered == {"satchel.apk", "satchel.rpm", "satchel.deb", "satchel-setup.exe"}
     command = re.search(r'id="flatpak">(.+?)</code>', page)[1].replace("<wbr>", "")
-    assert command == "flatpak install --from https://abdallahhadjidj.github.io/satchel/satchel.flatpakref"
+    assert command == "flatpak install --from https://satchelapp.github.io/satchel/satchel.flatpakref"

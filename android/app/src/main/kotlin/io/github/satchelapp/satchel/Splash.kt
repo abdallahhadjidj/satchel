@@ -1,4 +1,4 @@
-package io.github.abdallahhadjidj.satchel
+package io.github.satchelapp.satchel
 
 import android.animation.ValueAnimator
 import android.content.Context

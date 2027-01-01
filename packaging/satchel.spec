@@ -4,7 +4,7 @@ Version:        %{version}
 Release:        1
 Summary:        Save TikTok and Instagram media
 License:        GPL-2.0-only
-URL:            https://abdallahhadjidj.github.io/satchel/
+URL:            https://satchelapp.github.io/satchel/
 BuildArch:      noarch
 # The Python packages it brings along aren't offered to other packages.
 AutoReqProv:    no

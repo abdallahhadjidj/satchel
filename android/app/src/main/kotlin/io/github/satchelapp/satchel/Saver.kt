@@ -1,4 +1,4 @@
-package io.github.abdallahhadjidj.satchel
+package io.github.satchelapp.satchel
 
 import android.app.Notification
 import android.app.NotificationChannel

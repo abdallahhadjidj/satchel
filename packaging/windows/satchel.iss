@@ -8,8 +8,8 @@ AppName=Satchel
 AppVersion={#Version}
 AppVerName=Satchel {#Version}
 AppPublisher=The Satchel project
-AppPublisherURL=https://abdallahhadjidj.github.io/satchel/
-AppSupportURL=https://github.com/abdallahhadjidj/satchel/issues
+AppPublisherURL=https://satchelapp.github.io/satchel/
+AppSupportURL=https://github.com/satchelapp/satchel/issues
 VersionInfoVersion={#Version}
 DefaultDirName={localappdata}\Programs\Satchel
 DisableDirPage=yes
@@ -57,7 +57,7 @@ Source: "..\..\dist\windows-downloads\MicrosoftEdgeWebview2Setup.exe"; Flags: do
 
 ; pythonw.exe is signed by the makers of Python. AppUserModelID is the one in satchel_windows.py.
 [Icons]
-Name: "{autoprograms}\Satchel"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\desktop\satchel_windows.py"""; WorkingDir: "{app}"; IconFilename: "{app}\desktop\icons\satchel.ico"; AppUserModelID: "io.github.abdallahhadjidj.Satchel"; Comment: "Save media from TikTok and Instagram"
+Name: "{autoprograms}\Satchel"; Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\desktop\satchel_windows.py"""; WorkingDir: "{app}"; IconFilename: "{app}\desktop\icons\satchel.ico"; AppUserModelID: "io.github.satchelapp.Satchel"; Comment: "Save media from TikTok and Instagram"
 
 [Run]
 Filename: "{app}\python\pythonw.exe"; Parameters: """{app}\desktop\satchel_windows.py"""; WorkingDir: "{app}"; Description: "Open Satchel"; Flags: nowait postinstall skipifsilent

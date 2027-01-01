@@ -3,8 +3,8 @@
 # Nothing has to be compiled, so Flatpak's own tools do it without an SDK.
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)
-site=${SITE:-https://abdallahhadjidj.github.io/satchel}
-app=io.github.abdallahhadjidj.Satchel
+site=${SITE:-https://satchelapp.github.io/satchel}
+app=io.github.satchelapp.Satchel
 runtime=51                      # GNOME's; a new one comes every half year, and each lasts about a year
 dist=$here/dist
 work=$(mktemp -d)

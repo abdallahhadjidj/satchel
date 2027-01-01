@@ -4,7 +4,7 @@
 set -eu
 root=$1 prefix=${2:-/usr}
 here=$(cd "$(dirname "$0")/.." && pwd)
-app=io.github.abdallahhadjidj.Satchel
+app=io.github.satchelapp.Satchel
 version=$(sed -n 's/^version = "\(.*\)"/\1/p' "$here/pyproject.toml")
 epoch=${SOURCE_DATE_EPOCH:-$(date +%s)}          # so that building a version again gives the same files
 lib=$root$prefix/lib/satchel share=$root$prefix/share

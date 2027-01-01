@@ -22,7 +22,7 @@ sys.path[:0] = [str(APP / "src"), str(APP / "vendor"), str(HERE)]
 
 user32, kernel32, comctl32, dwmapi, shell32, ole32 = (
     ctypes.WinDLL(name, use_last_error=True) for name in ("user32", "kernel32", "comctl32", "dwmapi", "shell32", "ole32"))
-APP_ID = "io.github.abdallahhadjidj.Satchel"
+APP_ID = "io.github.satchelapp.Satchel"
 DATA = Path(os.environ.get("LOCALAPPDATA") or Path.home() / "AppData" / "Local") / "Satchel"
 
 kernel32.CreateMutexW.argtypes = ctypes.c_void_p, wintypes.BOOL, wintypes.LPCWSTR

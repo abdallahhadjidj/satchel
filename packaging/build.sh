@@ -6,7 +6,7 @@
 # `make packages` runs it in a container that has the tools.
 set -eu
 here=$(cd "$(dirname "$0")/.." && pwd)
-site=${SITE:-https://abdallahhadjidj.github.io/satchel}
+site=${SITE:-https://satchelapp.github.io/satchel}
 version=${VERSION:-$(sed -n 's/^version = "\(.*\)"/\1/p' "$here/pyproject.toml")}
 dist=$here/dist
 work=$(mktemp -d)

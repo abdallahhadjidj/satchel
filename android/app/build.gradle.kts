@@ -15,15 +15,15 @@ val signing = Properties().apply {
 }
 
 android {
-    namespace = "io.github.abdallahhadjidj.satchel"
+    namespace = "io.github.satchelapp.satchel"
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "io.github.abdallahhadjidj.satchel"
+        applicationId = "io.github.satchelapp.satchel"
         minSdk = 24
         targetSdk = 36
-        versionCode = 24
-        versionName = "1.17"
+        versionCode = 25
+        versionName = "1.18"
         ndk { abiFilters += abi }
     }
 
