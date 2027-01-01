@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.abdallahhadjidj.Satchel</id>
+  <name>Satchel</name>
+  <summary>Save TikTok and Instagram media</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-only</project_license>
+  <developer id="io.github.abdallahhadjidj">
+    <name>abdallahhadjidj</name>
+  </developer>
+  <description>
+    <p>View and save media from TikTok and Instagram. Everything runs on your own device: no server, no ads, no tracking.</p>
+    <ul>
+      <li>Look up a profile: posts, stories and highlights on one page</li>
+      <li>Save single files, whole carousels, sounds, or a ZIP of a profile</li>
+      <li>Save a screenshot of a video in its full size</li>
+      <li>Keep links to posts in a library with collections and search</li>
+    </ul>
+    <p>Save only what you own or are allowed to save. Satchel is not affiliated with TikTok or Instagram.</p>
+  </description>
+  <launchable type="desktop-id">io.github.abdallahhadjidj.Satchel.desktop</launchable>
+  <url type="homepage">https://abdallahhadjidj.github.io/satchel/</url>
+  <url type="bugtracker">https://github.com/abdallahhadjidj/satchel/issues</url>
+  <url type="vcs-browser">https://github.com/abdallahhadjidj/satchel</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>A profile</caption>
+      <image>https://abdallahhadjidj.github.io/satchel/images/linux-profile.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>An open video</caption>
+      <image>https://abdallahhadjidj.github.io/satchel/images/linux-post.png</image>
+    </screenshot>
+  </screenshots>
+  <branding>
+    <color type="primary">#000000</color>
+  </branding>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-info">mild</content_attribute>
+  </content_rating>
+  <releases>
+    <release version="@VERSION@" date="@DATE@"/>
+  </releases>
+</component>

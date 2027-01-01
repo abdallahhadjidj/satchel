@@ -4,11 +4,13 @@
 # make desktop   run the Linux app
 # make desktop-install     add the Linux app to the app menu (it keeps running from this folder)
 # make desktop-uninstall   take it out again; cookies and history stay
+# make packages  build the .rpm, the .deb, the Flatpak and their update repositories into dist/ (needs podman)
+# make site      look at the landing page
 # make apk       build the signed Android app
 
 ANDROID ?= $(HOME)/Android
 
-.PHONY: install test preview desktop desktop-install desktop-uninstall apk
+.PHONY: install test preview desktop desktop-install desktop-uninstall packages site apk
 
 install:
 	python3 -m venv .venv
@@ -55,6 +57,20 @@ desktop-uninstall:
 	rm -f "$(APPS)/$(APP).desktop" "$(ICONS)/scalable/apps/$(APP).svg" $(foreach size,$(SIZES),"$(ICONS)/$(size)x$(size)/apps/$(APP).png")
 	$(refresh)
 
+# Signs the Linux packages; public half: packaging/satchel.asc. Not the key of the Android app.
+SIGNING_KEY ?= $(HOME)/.config/satchel-release/package-signing-key.asc
+
+packages:
+	podman build -q -t satchel-packages packaging
+	podman run --rm --security-opt label=disable -v "$(CURDIR)":/satchel $(if $(wildcard $(SIGNING_KEY)),-v "$(SIGNING_KEY)":/key.asc:ro -e SIGNING_KEY=/key.asc) \
+		-e SITE -e VERSION -e SOURCE_DATE_EPOCH=$$(git log -1 --format=%ct) satchel-packages /satchel/packaging/build.sh
+
+# The landing page with everything in it, as it goes online: http://127.0.0.1:8123
+site:
+	packaging/site.sh
+	cd dist/site && python3 -m http.server 8123 --bind 127.0.0.1
+
 apk:
 	cd android && JAVA_HOME=$(ANDROID)/jdk ANDROID_HOME=$(ANDROID)/Sdk ./gradlew assembleRelease
-	@echo android/app/build/outputs/apk/release/app-release.apk
+	mkdir -p dist && cp android/app/build/outputs/apk/release/app-release.apk dist/satchel.apk
+	@echo dist/satchel.apk

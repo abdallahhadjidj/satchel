@@ -1,0 +1,6 @@
+# What packaging/build.sh needs. GitHub builds in it too, so both make the same packages.
+FROM docker.io/library/ubuntu:24.04
+RUN apt-get update -q && DEBIAN_FRONTEND=noninteractive apt-get install -qy --no-install-recommends \
+    python3-pip rpm createrepo-c dpkg-dev apt-utils gnupg ca-certificates \
+    flatpak appstream-compose librsvg2-common \
+    && rm -rf /var/lib/apt/lists/*
