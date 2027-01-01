@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satchel: save TikTok and Instagram media</title>
+<meta name="description" content="A free, open-source app for Android and Linux to view and save TikTok and Instagram media. It runs on your own device: no server, no ads, no tracking.">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Satchel">
+<meta property="og:description" content="View and save TikTok and Instagram media on Android and Linux.">
+<meta property="og:image" content="https://abdallahhadjidj.github.io/satchel/images/linux-profile.png">
+<link rel="icon" href="images/favicon.svg">
+<link rel="stylesheet" href="style.css">
+<script src="page.js" defer></script>
+</head>
+<body>
+<header class="band top">
+  <a class="logo" href="#top"><img src="images/satchel-logo-white.svg" alt="Satchel" width="130" height="32"></a>
+  <nav><a href="#download">Download</a><a href="https://github.com/abdallahhadjidj/satchel">Source code</a></nav>
+</header>
+
+<main id="top">
+<section class="band hero">
+  <div class="words">
+    <h1>Save TikTok and Instagram media</h1>
+    <p>Look up a profile, open a post, keep what you need. Satchel runs on your own device: no server, no ads, no tracking.</p>
+    <p class="buttons">
+      <a class="button" id="get-android" href="https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.apk">Download for Android</a>
+      <a class="button second" id="get-linux" href="#linux">Download for Linux</a>
+    </p>
+    <p class="small" id="facts">Free and open source. Version @VERSION@.</p>
+  </div>
+  <div class="shots">
+    <img class="wide" src="images/linux-profile.png" width="1280" height="860" alt="A TikTok profile in the Linux app: picture, numbers and bio above a grid of videos">
+    <img class="tall" src="images/android-profile.png" width="540" height="1200" alt="The same profile in the Android app">
+  </div>
+</section>
+
+<section class="band" id="download">
+  <h2>Download</h2>
+  <div class="choices">
+    <article id="android">
+      <h3>Android</h3>
+      <p>Android 7 or newer, on a 64-bit phone.</p>
+      <p><a class="button" href="https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.apk">Download APK</a></p>
+      <p class="small">When a new version is out, <b>Accounts → Update</b> in the app says so. <a href="#android-help">Help with installing</a></p>
+      <div class="scan">
+        <img src="images/qr.svg" width="116" height="116" alt="QR code with the address of this page">
+        <p class="small">On a computer? Scan this with your phone to open the page there.</p>
+      </div>
+    </article>
+    <article id="linux">
+      <h3>Linux</h3>
+      <ul class="files">
+        <li><div><b>Fedora</b><span>44 or newer</span></div>
+          <a class="button" href="https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.rpm">Download .rpm</a></li>
+        <li><div><b>Ubuntu, Debian, Mint</b><span>Ubuntu 24.04, Debian 13, Mint 22 or newer</span></div>
+          <a class="button" href="https://github.com/abdallahhadjidj/satchel/releases/latest/download/satchel.deb">Download .deb</a></li>
+      </ul>
+      <p class="small">Open the file to install it. Updates then come with the rest of your system.</p>
+      <h4>Any other distro, with Flatpak</h4>
+      <div class="command">
+        <code id="flatpak">flatpak install --from https://abdallahhadjidj.github.io/satchel/satchel.flatpakref</code>
+        <button type="button" id="copy" hidden>Copy</button>
+      </div>
+      <p class="small">The first install may also download the GNOME runtime: about 450 MB, shared with other apps.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band">
+  <h2>What it does</h2>
+  <div class="features">
+    <dl>
+      <div><dt>Whole profiles on one page</dt><dd>Posts, stories and Instagram highlights, with a player for each.</dd></div>
+      <div><dt>Save one file or everything</dt><dd>A photo, a carousel, a sound, a selection, or a ZIP of a profile.</dd></div>
+      <div><dt>Screenshots of videos</dt><dd>The picture on screen in full size, as a PNG.</dd></div>
+      <div><dt>A library of links</dt><dd>Keep posts in collections and search them without internet. It can read the saved and liked posts in your TikTok and Instagram data exports.</dd></div>
+      <div><dt>Hashtags on Instagram</dt><dd>Look up one, or several at once to see posts that have them all.</dd></div>
+    </dl>
+    <div class="shots post">
+      <img class="wide" src="images/linux-post.png" width="1280" height="860" loading="lazy" alt="An open video in the Linux app, with its caption and numbers">
+      <img class="tall" src="images/android-post.png" width="540" height="1200" loading="lazy" alt="The same video in the Android app">
+    </div>
+  </div>
+</section>
+
+<section class="band help">
+  <div id="android-help">
+    <h2>Installing on Android</h2>
+    <ol>
+      <li>Download the APK and open it.</li>
+      <li>Android asks whether your browser may install apps. Allow it, go back, and press <b>Install</b>.</li>
+      <li>TikTok works right away. For Instagram, open <b>Accounts</b> and sign in on its own page.</li>
+    </ol>
+    <details>
+      <summary>My phone says the developer isn't verified</summary>
+      <p>Google is introducing this check during 2027 for apps from outside its store. Satchel isn't registered with Google, so such a phone needs a setup once:</p>
+      <ol>
+        <li>Turn on developer mode in the phone's settings.</li>
+        <li>In the developer options, allow apps from unverified developers, and confirm that nobody is talking you into it.</li>
+        <li>Restart the phone and wait one day.</li>
+        <li>Confirm with your fingerprint, face or PIN. Then open the APK again.</li>
+      </ol>
+      <p><a href="https://developer.android.com/developer-verification/guides/faq">What Google says about it</a></p>
+    </details>
+  </div>
+  <div>
+    <h2>Use it responsibly</h2>
+    <ul>
+      <li>Save only what you own or are allowed to save. Ask before you share it again, and give credit.</li>
+      <li>Satchel shows only what your own account can see. It doesn't open private accounts.</li>
+      <li>The platforms' terms may not allow saving media this way, and heavy use can get an account limited.</li>
+      <li>Your sign-in stays on your device and is sent only to its platform.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer class="band">
+  <p>Satchel is not affiliated with TikTok or Instagram.</p>
+  <p><a href="https://github.com/abdallahhadjidj/satchel">Source code</a> <a href="https://github.com/abdallahhadjidj/satchel/blob/main/CHANGELOG.md">Changes</a> <a href="https://github.com/abdallahhadjidj/satchel/issues">Report a problem</a> <a href="https://github.com/abdallahhadjidj/satchel/blob/main/LICENSE">GPL 2.0</a></p>
+</footer>
+</body>
+</html>
