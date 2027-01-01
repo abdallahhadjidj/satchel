@@ -69,7 +69,10 @@ class MainActivity : Activity() {
 
         thread(name = "satchel-start") {
             try {
-                if (!Python.isStarted()) Python.start(AndroidPlatform(applicationContext))
+                if (!Python.isStarted()) {
+                    dropDamagedPython()
+                    Python.start(AndroidPlatform(applicationContext))
+                }
                 val version = packageManager.getPackageInfo(packageName, 0).versionName ?: ""
                 satchel = Python.getInstance().getModule("satchel.host")
                 val (url, cookie) = satchel.callAttr("start", filesDir.path, "phone", version).asList().map { it.toString() }
@@ -78,6 +81,16 @@ class MainActivity : Activity() {
                 Log.e(TAG, "start failed", e)
                 runOnUiThread { splash.fail("Satchel couldn't start.\n\n${e.message}") }
             }
+        }
+    }
+
+    /** A phone that lost power right after the first start can be left with empty copies of Python's files.
+     *  Python then ends the app at each start, so remove them: it unpacks them again. */
+    private fun dropDamagedPython() {
+        val folder = File(filesDir, "chaquopy")
+        if (folder.walk().any { it.isFile && it.length() == 0L && it.extension !in setOf("py", "typed") }) {
+            Log.w(TAG, "unpacking Python again")
+            folder.deleteRecursively()
         }
     }
 
