@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Satchel</title>
+<!-- The title bar on Windows, in a web view of its own above the pages. titlebar.py is the same one for Linux. -->
+<style>
+@font-face { font-family: "Inter"; src: url("fonts/inter-latin.ttf"); font-weight: 100 900; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin.ttf"); font-weight: 100 800; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; background: #000; color: #fff; font-family: "Inter", "Segoe UI", sans-serif; user-select: none; cursor: default; }
+/* The window keeps the topmost pixels, to be resized there. --above is their height, so that everything is centred all the same. */
+body { display: flex; border-bottom: 1px solid #222; app-region: drag; }
+.side { flex: none; width: 310px; display: flex; align-items: center; gap: 8px; padding: 0 10px var(--above, 0px) 14px; border-right: 1px solid transparent; }
+.sidebar .side { background: #0a0a0a; border-color: #222; }
+.side svg { width: 18px; height: 18px; }
+.side strong { font-size: 16px; font-weight: 800; letter-spacing: -0.4px; }
+.main { flex: 1; min-width: 0; display: flex; padding-left: 10px; }
+#place { flex: 1; min-width: 0; align-self: center; margin: 0 10px; padding-bottom: var(--above, 0px); overflow: hidden; color: #a3a3a3; font: 12px "JetBrains Mono", Consolas, monospace; text-overflow: ellipsis; white-space: nowrap; }
+/* As high as the bar, so that the corner of the screen closes a maximized window. What can be seen is smaller. */
+button { flex: none; position: relative; width: 34px; padding: 0 0 var(--above, 0px); border: 0; background: none; color: #a3a3a3; outline: 0; app-region: no-drag; }
+button::before { content: ""; position: absolute; inset: calc(7px - var(--above, 0px)) 2px 7px; border-radius: 6px; transition: background 160ms; }
+button svg { position: relative; display: block; width: 16px; height: 16px; margin: auto; transition: color 160ms; }
+button:hover { color: #fff; }
+button:hover::before { background: #1a1a1a; }
+button:active::before { background: #262626; }
+button:focus-visible::before { box-shadow: inset 0 0 0 1px #a3a3a3; }
+button:disabled { color: #3a3a3a; }
+button:disabled::before { background: none; }
+#minimize { margin-left: 10px; }
+#close { width: 44px; padding-right: 10px; }
+#close::before { right: 12px; }
+#close:hover { color: #000; }
+#close:hover::before { background: #fff; }
+.away .side, .away button { color: #666; }
+.away button:disabled { color: #3a3a3a; }
+</style>
+</head>
+<body>
+<div class="side">
+    <svg viewBox="12 6 232 232" fill="currentColor" fill-rule="evenodd"><path d="M68 88V76A60 60 0 0 1 188 76V88H208A28 28 0 0 1 236 116V184A44 44 0 0 1 192 228H64A44 44 0 0 1 20 184V116A28 28 0 0 1 48 88ZM94 76V132H66L128 194L190 132H162V76A34 34 0 0 0 94 76Z"/></svg>
+    <strong>Satchel</strong>
+</div>
+<div class="main">
+    <button id="back" type="button" title="Back (Alt+Left)" disabled><svg viewBox="0 0 16 16" fill="currentColor"><path d="M10 2.950 11.050 4 7.050 8l4 4L10 13.050 4.950 8z"/></svg></button>
+    <span id="place"></span>
+    <button id="folder" type="button" title="Open the folder with saved files"><svg viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd"><path d="M1.500 3h5l1.500 1.600h6.500V13h-13zM2.900 4.400v7.200h10.200V6H7.400L5.900 4.400z"/></svg></button>
+    <button id="accounts" type="button" title="Accounts" disabled><svg viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd"><path d="M8 2a3.200 3.200 0 1 1 0 6.400A3.200 3.200 0 0 1 8 2zm0 1.400a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600zM2.500 14c0-2.700 2.400-4.400 5.500-4.400s5.500 1.700 5.500 4.400h-1.400c0-1.800-1.700-3-4.100-3s-4.100 1.200-4.100 3z"/></svg></button>
+    <button id="minimize" type="button" title="Minimize"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 7.300h10v1.400H3z"/></svg></button>
+    <button id="maximize" type="button" title="Maximize"><svg viewBox="0 0 16 16" fill="currentColor" fill-rule="evenodd"><path d="M3 3h10v10H3zM4.400 4.400v7.200h7.200V4.400z"/></svg></button>
+    <button id="close" type="button" title="Close"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4.050 3 3 4.050 6.950 8 3 11.950 4.050 13 8 9.050 11.950 13 13 11.950 9.050 8 13 4.050 11.950 3 8 6.950z"/></svg></button>
+</div>
+<script>
+"use strict";
+const SHAPES = { true: "M5.500 2H14v8.500h-2.500V14H3V5.500h2.500zM6.900 5.500h4.600v3.600h1.100V3.400H6.900zM4.400 6.900v5.700h5.700V6.900z", false: "M3 3h10v10H3zM4.400 4.400v7.200h7.200V4.400z" };
+const part = (id) => document.getElementById(id);
+for (const button of document.querySelectorAll("button")) {
+    button.tabIndex = -1;                   // the keyboard stays in the page
+    button.addEventListener("click", () => window.chrome.webview.postMessage(button.id));
+}
+window.chrome.webview.addEventListener("message", ({ data }) => {
+    document.body.classList.toggle("sidebar", data.sidebar);
+    document.body.classList.toggle("away", !data.active);
+    document.body.style.setProperty("--above", `${data.above}px`);
+    part("place").textContent = data.place;
+    part("back").disabled = !data.back;
+    part("accounts").disabled = !data.ready;
+    part("maximize").title = data.maximized ? "Restore" : "Maximize";
+    part("maximize").querySelector("path").setAttribute("d", SHAPES[data.maximized]);
+});
+</script>
+</body>
+</html>
