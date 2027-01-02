@@ -2,10 +2,10 @@
 
 View and save media from TikTok and Instagram, on Android, Windows and Linux. Everything runs on your own device: no server, no ads, no tracking.
 
-**[Download](https://satchelapp.github.io/satchel/)** · [Library](docs/library.md) · [Privacy](https://satchelapp.github.io/satchel/privacy.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
+**[Download](https://satchelapp.github.io/satchel/)** · [Installing](docs/installing.md) · [Library](docs/library.md) · [Privacy](https://satchelapp.github.io/satchel/privacy.html) · [Changelog](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 
 <p>
-  <img src="docs/images/linux-profile.png" width="74%" alt="A TikTok profile in the Linux app: picture, numbers and bio above a grid of videos">
+  <img src="docs/images/linux-profile.png" width="74%" alt="A profile in the Linux app: picture, numbers and bio above a grid of posts">
   <img src="docs/images/android-profile.png" width="21%" alt="The same profile in the Android app">
 </p>
 
@@ -37,7 +37,7 @@ View and save media from TikTok and Instagram, on Android, Windows and Linux. Ev
 flatpak install --from https://satchelapp.github.io/satchel/satchel.flatpakref
 ```
 
-Android and Windows may warn about Satchel, because it isn't registered with Google and isn't signed for Windows yet. The download page says what to do on [Android](https://satchelapp.github.io/satchel/#android-help) and on [Windows](https://satchelapp.github.io/satchel/#windows-help).
+Android and Windows may warn about Satchel, because it isn't registered with Google and isn't signed for Windows yet. [Installing](docs/installing.md) says what to do then.
 
 **TikTok** works without an account. **Instagram** needs yours, under **Accounts**: on Android you sign in on its own page, and on a computer you import a cookies.txt file from your browser. Saved media goes to your gallery on Android, and to `Downloads/Satchel` on a computer.
 

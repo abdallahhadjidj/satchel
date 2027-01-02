@@ -10,53 +10,53 @@
 <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
-<header class="band top">
+<body class="text">
+<header class="top">
   <a class="logo" href="./"><img src="images/satchel-logo-white.svg" alt="Satchel" width="130" height="32"></a>
-  <nav><a href="./#download">Download</a><a href="https://github.com/satchelapp/satchel">Source code</a></nav>
+  <nav><a href="./">Download</a><a href="https://github.com/satchelapp/satchel/blob/main/docs/installing.md">Help</a><a href="https://github.com/satchelapp/satchel">Source code</a></nav>
 </header>
 
-<main class="band text">
-  <h1>Privacy</h1>
-  <p class="lede">The people who make Satchel receive nothing from you. There is no Satchel server and no Satchel account, and the app counts and reports nothing.</p>
+<div class="sign">
+  <b class="mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></b>
+  <div><h1>Nothing to declare</h1><p>The people who make Satchel receive nothing from you.</p></div>
+</div>
 
-  <h2>What stays on your device</h2>
-  <ul>
-    <li><b>Your sign-ins:</b> the cookies of your TikTok and Instagram sessions. Each is sent only to its own platform.</li>
-    <li><b>Your library:</b> links, captions, small pictures and collections.</li>
-    <li><b>Recent searches</b>, and which posts you saved.</li>
-    <li><b>Copies of media</b> that you looked at, for a while, so that it isn't loaded twice.</li>
-    <li><b>Data exports</b> from TikTok or Instagram, if you choose one. Satchel reads it on your device to find the links in it.</li>
-    <li><b>A log</b> of what the app did, for finding errors. It can contain names you looked up, so read it before you attach it to a report.</li>
+<main class="reading">
+<p class="first">There is no Satchel server and no Satchel account, and the app counts and reports nothing.</p>
+<section>
+  <h2>Stays on your device</h2>
+  <ul class="grid notes">
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="4"/><path d="M11 11l9 9M16 16l3-3"/></svg><h3>Sign-ins</h3><p>The cookies of your TikTok and Instagram sessions. Each is sent only to its own platform.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.500L6 21z"/></svg><h3>Library</h3><p>Links, captions, small pictures and collections.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="M16 16l5 5"/></svg><h3>Recent searches</h3><p>And which posts you saved.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5"/></svg><h3>Copies of media</h3><p>What you looked at, for a while, so that it isn't loaded twice.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5zM14 3v5h5M9 14l3 3 3-3M12 11v6"/></svg><h3>Data exports</h3><p>From TikTok or Instagram, if you choose one. Satchel reads it on your device to find the links in it.</p></li>
+    <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg><h3>A log</h3><p>What the app did, for finding errors. It can contain names you looked up, so read it before you attach it to a report.</p></li>
   </ul>
   <p>On Android, Satchel is left out of phone backups, because they would include your sign-ins.</p>
-
-  <h2>What Satchel connects to</h2>
-  <ul>
-    <li><b>TikTok and Instagram</b>, when you look something up, watch or save it, and while the library reads new links. As with a visit in a browser, they see your IP address, what you ask for and, if you signed in, your account. What they do with it is in their own privacy policies.</li>
-    <li><b>PyPI</b>, when you press <b>Update</b>, for a newer gallery-dl, the part that reads the platforms. On Android and Windows also <b>GitHub</b>, for a newer Satchel. Satchel doesn't look for updates by itself.</li>
-    <li><b>This page</b>, if you installed the Linux packages: your system looks here for updates, as it does for all its other software.</li>
-  </ul>
-  <p>Satchel shows its pages with a part of your system: Android's WebView, made by Google on most phones, WebView2 from Microsoft on Windows, and WebKitGTK on Linux. Google's and Microsoft's may send their makers technical data, depending on your system's settings. <a href="https://learn.microsoft.com/microsoft-edge/webview2/concepts/data-privacy">What Microsoft says about WebView2</a></p>
-
-  <h2>This page and the downloads</h2>
-  <p>This page sets no cookies and loads nothing from other companies. It's hosted by GitHub, which <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">records visitors' IP addresses for security</a>. GitHub also shows everybody how often each file was downloaded, but not by whom.</p>
-
-  <h2>Deleting everything</h2>
-  <ul>
-    <li><b>Android:</b> uninstall the app.</li>
-    <li><b>Windows:</b> uninstall it in the settings, and answer <b>Yes</b> when it asks about your library, sign-ins and history.</li>
-    <li><b>Linux:</b> remove the app, then delete <code>~/.local/share/satchel</code> and <code>~/.cache/satchel</code>. With Flatpak: <code>flatpak uninstall --delete-data io.github.satchelapp.Satchel</code></li>
-  </ul>
+</section>
+<section>
+  <h2>Leaves it</h2>
+  <dl class="rows">
+    <div><dt>TikTok, Instagram</dt><dd>When you look something up, watch or save it, and while the library reads new links. As with a visit in a browser, they see your IP address, what you ask for and, if you signed in, your account. What they do with it is in their own privacy policies.</dd></div>
+    <div><dt>PyPI, GitHub</dt><dd>When you press <b>Update</b>, never by itself. PyPI has gallery-dl, the part that reads the platforms. GitHub has newer versions of Satchel for Android and Windows.</dd></div>
+    <div><dt>This page</dt><dd>It sets no cookies and loads nothing from other companies. GitHub hosts it and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">records visitors' IP addresses for security</a>. It also shows everybody how often each file was downloaded, but not by whom. If you installed the Linux packages, your system looks here for updates, as it does for its other software.</dd></div>
+    <div><dt>Your system</dt><dd>Satchel shows its pages with a part of it: Android's WebView, made by Google on most phones, WebView2 from Microsoft on Windows, and WebKitGTK on Linux. Google's and Microsoft's may send their makers technical data, depending on your system's settings. <a href="https://learn.microsoft.com/microsoft-edge/webview2/concepts/data-privacy">What Microsoft says about WebView2</a></dd></div>
+  </dl>
+</section>
+<section>
+  <h2>Delete it all</h2>
+  <dl class="rows">
+    <div><dt>Android</dt><dd>Uninstall the app.</dd></div>
+    <div><dt>Windows</dt><dd>Uninstall it in the settings, and answer <b>Yes</b> when it asks about your library, sign-ins and history.</dd></div>
+    <div><dt>Linux</dt><dd>Remove the app, then delete <code>~/.local/share/satchel</code> and <code>~/.cache/satchel</code>. With Flatpak: <code>flatpak uninstall --delete-data io.github.satchelapp.Satchel</code></dd></div>
+  </dl>
   <p>The photos and videos you saved stay until you delete them yourself. Signing out of TikTok or Instagram in <b>Accounts</b> deletes that session from your device.</p>
-
-  <h2>Questions</h2>
-  <p>You can check all of this in the <a href="https://github.com/satchelapp/satchel">source code</a>, or <a href="https://github.com/satchelapp/satchel/issues">ask on GitHub</a>. Issues there are public, so leave out anything private. If this page changes, its <a href="https://github.com/satchelapp/satchel/commits/main/site/privacy.html">history</a> shows how.</p>
+</section>
 </main>
 
-<footer class="band">
-  <p>Satchel is not affiliated with TikTok or Instagram.</p>
-  <p><a href="./">Download</a> <a href="https://github.com/satchelapp/satchel">Source code</a> <a href="https://github.com/satchelapp/satchel/issues">Report a problem</a></p>
+<footer>
+  <p>You can check all of this in the <a href="https://github.com/satchelapp/satchel">source code</a>, or <a href="https://github.com/satchelapp/satchel/issues">ask on GitHub</a>. Issues there are public, so leave out anything private. If this page changes, its <a href="https://github.com/satchelapp/satchel/commits/main/site/privacy.html">history</a> shows how. Satchel is not affiliated with TikTok or Instagram.</p>
 </footer>
 </body>
 </html>
